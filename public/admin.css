@@ -1,0 +1,712 @@
+/* =========================================================
+   PREMIUM DESIGN TOKENS & CUSTOM THEME STYLES
+========================================================= */
+:root {
+  --lavender: #7C669E;
+  --lavender-hover: #654F87;
+  --lavender-deep: #342647;
+  --lavender-pale: #DFD7EC;
+  --lavender-soft: #F3EFF9;
+  --champagne: #C5A059;
+  --champagne-soft: #FAF5EB;
+  --ivory-tint: #FAF9FC;
+  --charcoal: #1E1B24;
+  --charcoal-deep: #150F1E;
+  --bodygray: #474352;
+  --surface-dark: #1B1524;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(180deg, #F5F1FA 0%, #ECE6F5 100%);
+  color: var(--charcoal);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+::selection {
+  background-color: var(--lavender);
+  color: #ffffff;
+}
+
+.font-script {
+  font-family: 'Alex Brush', cursive;
+}
+
+.text-lavender {
+  color: var(--lavender) !important;
+}
+
+.text-lavender-deep {
+  color: var(--lavender-deep) !important;
+}
+
+.text-lavender-pale {
+  color: var(--lavender-pale) !important;
+}
+
+.text-champagne {
+  color: var(--champagne) !important;
+}
+
+.text-charcoal {
+  color: var(--charcoal) !important;
+}
+
+.text-bodygray {
+  color: var(--bodygray) !important;
+}
+
+.bg-lavender-soft {
+  background-color: var(--lavender-soft) !important;
+}
+
+.bg-lavender-pale {
+  background-color: var(--lavender-pale) !important;
+}
+
+/* Header Bar */
+.admin-header {
+  background-color: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(124, 102, 158, 0.18);
+  box-shadow: 0 4px 20px rgba(34, 24, 48, 0.06);
+  position: relative;
+  z-index: 40;
+}
+
+/* User's Logo Placed Directly as "W" + Matching Geometric Font for "ave" */
+.wave-w-logo {
+  height: 1.48rem;
+  width: auto;
+  max-width: 2.55rem;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: baseline;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  will-change: transform;
+  animation: logoWaveRipple 2.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  animation-delay: 0s;
+}
+
+.wave-ave-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.62rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 0.9;
+  text-transform: lowercase;
+  margin-left: -1px;
+  display: inline-flex;
+  align-items: baseline;
+  transform: scaleX(1.06);
+  transform-origin: left bottom;
+}
+
+/* Smooth Wavy Motion for "wave" in Header Only */
+.wave-char {
+  display: inline-block;
+  will-change: transform;
+  animation: logoWaveRipple 2.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  animation-delay: calc(var(--i, 0) * 0.08s);
+}
+
+@keyframes logoWaveRipple {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(0, -3px, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, 0.5px, 0) rotate(0deg);
+  }
+  75% {
+    transform: translate3d(0, 2px, 0) rotate(1.2deg);
+  }
+}
+
+.wave-brand-lockup:hover .wave-w-logo,
+.wave-brand-lockup:hover .wave-ave-text .wave-char {
+  animation-duration: 1.5s;
+}
+
+/* Static Logo Inside Receipt (No Wavy Animation) */
+#printable-invoice-sheet .wave-w-logo,
+#printable-invoice-sheet .wave-char {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Receipt "W" Logo Watermark */
+.receipt-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.receipt-watermark-w {
+  max-width: 82%;
+  max-height: 62%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.24;
+  filter: drop-shadow(0 2px 10px rgba(124, 102, 158, 0.14));
+  transform: none;
+}
+
+#receiptModalContent {
+  position: relative;
+  z-index: 1;
+}
+
+/* Lavender Pill & Rounded Buttons */
+.btn-lavender {
+  background: linear-gradient(135deg, #8A74AE 0%, #6D5692 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.72rem 1.65rem;
+  transition: all 0.22s ease;
+  box-shadow: 0 5px 16px rgba(109, 86, 146, 0.26);
+}
+
+.btn-lavender:hover,
+.btn-lavender:focus {
+  background: linear-gradient(135deg, #77609C 0%, #58437A 100%);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(88, 67, 122, 0.34);
+}
+
+.btn-lavender:disabled {
+  opacity: 0.65;
+  transform: none;
+}
+
+.btn-lavender-sm {
+  padding: 0.55rem 1.25rem;
+  font-size: 0.72rem;
+}
+
+.btn-soft-outline {
+  background-color: #ffffff;
+  color: var(--bodygray);
+  border: 1px solid #DDD6E8;
+  border-radius: 50rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.55rem 1.25rem;
+  transition: all 0.2s ease;
+}
+
+.btn-soft-outline:hover,
+.btn-soft-outline.is-active {
+  border-color: var(--lavender);
+  color: var(--lavender-deep);
+  background-color: var(--lavender-soft);
+}
+
+.btn-logout-soft {
+  background-color: #fdf2f4;
+  color: #b42348;
+  border: 1px solid #f6ccd5;
+  border-radius: 50rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.55rem 1.2rem;
+  transition: all 0.2s ease;
+}
+
+.btn-logout-soft:hover {
+  background-color: #fbe1e7;
+  border-color: #e79fb0;
+  color: #8f1836;
+}
+
+/* Equal-Sized Action Buttons for Patient Details Modal */
+.patient-action-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 40px;
+  padding: 0 1.25rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 50rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.patient-action-btn.is-primary {
+  background: linear-gradient(135deg, #8A74AE 0%, #6D5692 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 5px 16px rgba(109, 86, 146, 0.26);
+}
+
+.patient-action-btn.is-primary:hover {
+  background: linear-gradient(135deg, #77609C 0%, #58437A 100%);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.patient-action-btn.is-secondary {
+  background-color: #ffffff;
+  color: var(--bodygray);
+  border: 1px solid #DDD6E8;
+}
+
+.patient-action-btn.is-secondary:hover {
+  border-color: var(--lavender);
+  color: var(--lavender-deep);
+  background-color: var(--lavender-soft);
+}
+
+/* Cards & Panels */
+.portal-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(124, 102, 158, 0.2);
+  border-top: 3px solid var(--champagne);
+  border-radius: 1.25rem;
+  box-shadow: 0 14px 36px rgba(34, 24, 48, 0.08);
+}
+
+.icon-badge-lavender {
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 1rem;
+  background-color: var(--lavender-soft);
+  color: var(--lavender);
+  border: 1px solid rgba(124, 102, 158, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Search Input & Dropdown */
+.admin-search-input {
+  background-color: var(--lavender-soft);
+  border: 1px solid #DDD6E8;
+  color: var(--charcoal);
+  border-radius: 50rem;
+  padding: 0.7rem 1.25rem 0.7rem 2.75rem;
+  font-size: 0.92rem;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.admin-search-input:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--lavender);
+  box-shadow: 0 0 0 0.2rem rgba(124, 102, 158, 0.22);
+}
+
+.search-suggestions-popover {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  border: 1px solid #DDD6E8;
+  border-radius: 1rem;
+  box-shadow: 0 16px 36px rgba(30, 20, 46, 0.15);
+  max-height: 17rem;
+  overflow-y: auto;
+  z-index: 1050;
+  padding: 0.5rem;
+}
+
+.suggestion-row {
+  border-radius: 0.7rem;
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.suggestion-row:hover {
+  background-color: var(--lavender-soft);
+}
+
+/* Appointments & Billing Tables */
+.admin-table-wrap {
+  border: 1px solid #e2dbed;
+  border-radius: 0.95rem;
+  overflow-x: auto;
+  background-color: #ffffff;
+}
+
+.admin-table thead {
+  background-color: #f6f3fb;
+  border-bottom: 1px solid #e2dbed;
+}
+
+.admin-table th {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.85rem 0.9rem;
+  color: var(--lavender-deep);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 0.85rem 0.9rem;
+  font-size: 0.86rem;
+  vertical-align: middle;
+  border-bottom: 1px solid #f2eff7;
+  white-space: nowrap;
+}
+
+.admin-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.admin-table tbody tr:hover {
+  background-color: #f8f6fc;
+}
+
+.admin-table tbody tr.row-selected {
+  background-color: var(--lavender-soft) !important;
+}
+
+/* Workspace Switcher Pills */
+.workspace-nav-pill {
+  border-radius: 50rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.5rem 1.15rem;
+  background-color: var(--lavender-soft);
+  color: var(--lavender-deep);
+  border: 1px solid #DDD6E8;
+  transition: all 0.2s ease;
+}
+
+.workspace-nav-pill:hover {
+  border-color: var(--lavender);
+  color: var(--lavender);
+}
+
+/* Billing KPI & Date Input */
+.sales-date-control {
+  width: 170px;
+  background-color: #ffffff !important;
+  border: 1.5px solid var(--lavender-pale) !important;
+  border-radius: 50rem !important;
+  padding: 0.48rem 0.85rem !important;
+  font-size: 0.82rem !important;
+  font-weight: 500;
+  color: var(--charcoal) !important;
+}
+
+.billing-kpi-card {
+  background-color: #ffffff;
+  border: 1px solid #e2dbed;
+  border-top: 3px solid var(--lavender);
+  border-radius: 0.95rem;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 4px 14px rgba(34, 24, 48, 0.04);
+}
+
+.billing-kpi-card.is-champagne {
+  border-top-color: var(--champagne);
+}
+
+.status-badge-paid {
+  background-color: #e7f6ee;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.status-badge-pending {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+/* Premium Unified Card & Floating Labels for Modals */
+.inv-unified-card {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(124, 102, 158, 0.22);
+  border-top: 4px solid var(--champagne);
+  border-radius: 1.35rem;
+  box-shadow: 0 24px 60px rgba(27, 21, 36, 0.24);
+}
+
+.inv-header-strip {
+  background: linear-gradient(135deg, var(--lavender-soft) 0%, var(--champagne-soft) 100%);
+  border: 1px solid rgba(124, 102, 158, 0.16);
+  border-radius: 1rem;
+  padding: 1.05rem 1.3rem;
+}
+
+.inv-section-card {
+  background-color: #ffffff;
+  border: 1px solid #e4def0;
+  border-radius: 1rem;
+  padding: 1.15rem;
+}
+
+.inv-float-group {
+  position: relative;
+}
+
+.inv-float-control {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  background-color: #ffffff;
+  border: 1.25px solid #dcd4ea;
+  border-radius: 0.75rem;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+select.inv-float-control {
+  padding-right: 2.25rem;
+}
+
+.inv-float-control:hover {
+  border-color: #b7a4d6;
+}
+
+.inv-float-control:focus {
+  border-color: var(--lavender);
+  box-shadow: 0 0 0 3px rgba(124, 102, 158, 0.14);
+}
+
+.inv-float-control.is-invalid {
+  border-color: #b42348;
+  background-color: #fdf2f4;
+}
+
+.inv-float-control.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(180, 35, 72, 0.14);
+}
+
+.inv-float-label {
+  position: absolute;
+  left: 0.85rem;
+  top: 0;
+  transform: translateY(-50%);
+  padding: 0 0.38rem;
+  background-color: #ffffff;
+  color: var(--lavender);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.inv-float-control.is-invalid ~ .inv-float-label {
+  color: #b42348;
+}
+
+.inv-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124, 102, 158, 0.2), rgba(197, 160, 89, 0.25), transparent);
+  margin: 0.25rem 0;
+}
+
+/* Circular Progress Spinner */
+.wave-circular-loader {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 4px solid var(--lavender-pale);
+  border-top-color: var(--lavender);
+  border-right-color: var(--champagne);
+  animation: waveSpin 0.85s linear infinite;
+}
+
+@keyframes waveSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.inv-line-box {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0.25rem 0;
+}
+
+/* Clean Multi-Procedure Rows inside Zone 2 Card */
+.inv-procedure-row {
+  background-color: var(--ivory-tint);
+  border: 1px solid #e6e0f0;
+  border-radius: 0.85rem;
+  padding: 0.85rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.inv-procedure-row:hover {
+  border-color: #c8b8e2;
+  box-shadow: 0 4px 12px rgba(52, 38, 71, 0.04);
+}
+
+.btn-add-procedure {
+  background-color: #ffffff;
+  color: var(--lavender-deep);
+  border: 1px solid #d5cae8;
+  border-radius: 50rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.18s ease;
+}
+
+.btn-add-procedure:hover {
+  background-color: var(--lavender-soft);
+  border-color: var(--lavender);
+  color: var(--lavender);
+}
+
+.btn-remove-procedure {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #f2cfd7;
+  background-color: #fdf2f4;
+  color: #b42348;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
+  transition: all 0.16s ease;
+}
+
+.btn-remove-procedure:hover {
+  background-color: #fbe1e7;
+  border-color: #e499ab;
+}
+
+.inv-total-summary {
+  background-color: var(--ivory-tint);
+  border: 1px solid #e2dbed;
+  border-left: 4px solid var(--champagne);
+  border-radius: 0.9rem;
+  padding: 0.95rem 1.2rem;
+}
+
+/* Modals */
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1060;
+  background-color: rgba(20, 14, 30, 0.64);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: modalFadeIn 0.18s ease-out;
+}
+
+.admin-modal-backdrop.show {
+  display: flex;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.admin-modal-card {
+  background-color: #ffffff;
+  border: 1px solid #DDD6E8;
+  border-radius: 1.35rem;
+  box-shadow: 0 22px 50px rgba(20, 14, 30, 0.24);
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--lavender);
+  box-shadow: 0 0 0 0.2rem rgba(124, 102, 158, 0.24);
+}
+
+/* Footer */
+.admin-footer {
+  background: linear-gradient(180deg, #21182E 0%, #150F1E 100%);
+  color: rgba(255, 255, 255, 0.8);
+  border-top: 3px solid var(--champagne);
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-invoice-sheet,
+  #printable-invoice-sheet * {
+    visibility: visible;
+  }
+  #printable-invoice-sheet {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .receipt-watermark-w {
+    opacity: 0.26 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

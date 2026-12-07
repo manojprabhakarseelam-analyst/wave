@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="Wave Dental Studio.png" />
+  <title>Wave Dental Studio | Home</title>
+
+  <!-- Google Fonts ('Plus Jakarta Sans', 'Outfit', & 'Alex Brush') -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    crossorigin="anonymous"
+  />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+1. NAVIGATION HEADER
+  ========================================================= -->
+  <header id="mainHeader" class="wave-navbar transparent-top">
+    <div class="container-xxl px-3 px-sm-5 py-3 d-flex align-items-center justify-content-between">
+      <!-- Brand Lockup: Only "wave" animates; "dental studio" stays static -->
+      <a
+        href="#"
+        class="wave-header-lockup d-flex align-items-center text-decoration-none"
+        style="color: inherit;"
+      >
+        <span class="d-flex flex-column lh-1">
+          <span class="d-inline-flex align-items-baseline">
+            <img
+              src="Wave Dental Studio.png"
+              onerror="this.src='/Wave Dental Studio.png'"
+              alt="Wave Dental Studio W Logo"
+              class="wave-w-logo"
+            /><span class="wave-ave-text"><span class="wave-char" style="--i: 1;">a</span><span class="wave-char" style="--i: 2;">v</span><span class="wave-char" style="--i: 3;">e</span></span>
+          </span>
+          <span class="fs-4 fw-bold d-inline-block" style="margin-top: 1px; letter-spacing: -0.02em;">
+            Dental Studio
+          </span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="d-none d-xl-flex align-items-center gap-4">
+        <a href="#services" class="nav-link-custom">
+          TREATMENTS
+        </a>
+
+        <a href="#comfort" class="nav-link-custom">
+          CARE &amp; COMFORT
+        </a>
+
+        <a href="#confidence" class="nav-link-custom">
+          SMILE TIPS
+        </a>
+
+        <a href="#testimonials" class="nav-link-custom">
+          TESTIMONIALS
+        </a>
+
+        <a href="#footer" class="nav-link-custom">
+          VISIT US
+        </a>
+
+        <button
+          type="button"
+          onclick="openBookingModal()"
+          class="btn btn-lavender btn-lavender-sm ms-1"
+        >
+          BOOK NOW
+        </button>
+      </nav>
+
+      <!-- Mobile Controls -->
+      <div class="d-flex d-xl-none align-items-center gap-2">
+        <button
+          type="button"
+          onclick="openBookingModal()"
+          class="btn btn-lavender btn-lavender-sm px-3 py-2"
+          style="font-size: 0.7rem;"
+        >
+          BOOK NOW
+        </button>
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle Menu"
+          onclick="toggleMobileMenu()"
+          class="btn rounded-circle p-2 border-0"
+          style="background-color: rgba(255, 255, 255, 0.18); color: inherit;"
+        >
+          <svg id="mobileMenuIcon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenuDrawer" class="d-none d-xl-none bg-white text-charcoal px-4 py-4 shadow-lg border-top">
+      <div class="d-flex flex-column gap-2">
+        <a href="#team" onclick="closeMobileMenu()" class="py-2 text-decoration-none text-charcoal fw-semibold text-uppercase small border-bottom">
+          The Team
+        </a>
+        <a href="#services" onclick="closeMobileMenu()" class="py-2 text-decoration-none text-charcoal fw-semibold text-uppercase small border-bottom">
+          Treatments
+        </a>
+        <a href="#comfort" onclick="closeMobileMenu()" class="py-2 text-decoration-none text-charcoal fw-semibold text-uppercase small border-bottom">
+          Care &amp; Comfort
+        </a>
+        <a href="#confidence" onclick="closeMobileMenu()" class="py-2 text-decoration-none text-charcoal fw-semibold text-uppercase small border-bottom">
+          Smile Tips
+        </a>
+        <a href="#testimonials" onclick="closeMobileMenu()" class="py-2 text-decoration-none text-charcoal fw-semibold text-uppercase small border-bottom">
+          Testimonials
+        </a>
+        <a href="#footer" onclick="closeMobileMenu()" class="py-2 text-decoration-none text-charcoal fw-semibold text-uppercase small">
+          Visit Us
+        </a>
+        <div class="pt-2">
+          <button
+            type="button"
+            onclick="closeMobileMenu(); openBookingModal();"
+            class="btn btn-lavender w-100"
+          >
+            BOOK NOW
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+2. FULL-VIEWPORT HERO SECTION
+  ========================================================= -->
+  <section class="hero-section">
+    <img
+      src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=2000&q=85"
+      onerror="this.src='https://placehold.co/1920x1080/342647/ffffff?text=Wave+Dental+Care'"
+      alt="Patient receiving 3D CBCT dental imaging scan at Wave Dental Care"
+      class="hero-bg-img"
+    />
+    <div class="hero-overlay-gradient"></div>
+    <div class="hero-overlay-tint"></div>
+
+    <div class="container-xxl position-relative z-2 px-4 px-sm-5 pb-5 mb-sm-4">
+      <div id="clinicStatusBadge" class="clinic-status-pill is-closed" aria-live="polite">
+        <span id="clinicStatusLabel">(Closed)</span>
+      </div>
+      <h1
+        class="text-white fw-semibold hero-shadow mb-2"
+        style="font-size: clamp(2.45rem, 5vw, 3.75rem); line-height: 1.1; letter-spacing: -0.02em;"
+      >
+        Wave Dental Studio
+      </h1>
+      <p
+        class="text-white fw-light hero-shadow mb-4"
+        style="font-size: clamp(1.1rem, 2.2vw, 1.55rem); opacity: 0.96;"
+      >
+        Modern Dentistry in Dutt Island, <span class="mx-2 text-champagne fw-normal">|</span> Siripuram Junction Visakhapatnam
+      </p>
+      <div class="d-flex flex-wrap align-items-center gap-3">
+        <button
+          type="button"
+          onclick="openBookingModal()"
+          class="btn btn-lavender"
+        >
+          BOOK AN APPOINTMENT
+        </button>
+        <a
+          href="#services"
+          class="btn rounded-pill px-4 py-3 small fw-semibold text-uppercase text-white text-decoration-none"
+          style="background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.35); backdrop-filter: blur(6px); letter-spacing: 0.08em; font-size: 0.76rem;"
+        >
+          EXPLORE SERVICES
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+3. EXCEPTIONAL DENTAL CARE FOR YOUR WHOLE FAMILY
+  ========================================================= -->
+  <section class="py-5 bg-ivory-tint border-top border-bottom" style="border-color: rgba(124, 102, 158, 0.12) !important;">
+    <div class="container py-3" style="max-width: 1220px;">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-12 col-lg-5">
+          <div class="photo-card-rounded bg-white">
+            <div class="aspect-team-group overflow-hidden">
+              <img
+                src="doc.jpeg"
+                onerror="this.src='https://placehold.co/800x620/EAE6F2/342647?text=Dr.+D.+Prabhakar'"
+                alt="Dr. D. Prabhakar - MDS Endodontist & Root Canal Specialist"
+                class="w-100 h-100 object-fit-cover"
+                style="object-position: top;"
+              />
+            </div>
+
+            <!-- Doctor Nameplate & Credentials Block -->
+            <div class="px-3 px-sm-4 py-4 text-center bg-white">
+              <span class="doctor-exp-pill mb-2">
+                <span class="doctor-exp-dot"></span>
+                12+ YEARS EXPERIENCE
+              </span>
+
+              <h3
+                class="fw-semibold text-charcoal mb-1"
+                style="
+                  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+                  letter-spacing: 0.02em;
+                "
+              >
+                Dr. D. Prabhakar
+              </h3>
+
+              <p
+                class="fw-semibold text-lavender mb-0"
+                style="
+                  font-size: 0.94rem;
+                  letter-spacing: 0.04em;
+                "
+              >
+                MDS &middot; Endodontist
+              </p>
+
+              <hr
+                class="mx-auto my-3"
+                style="
+                  width: 78%;
+                  border: 0;
+                  height: 1.5px;
+                  background: linear-gradient(90deg, transparent, var(--champagne), var(--lavender), transparent);
+                  opacity: 0.75;
+                "
+              />
+
+              <p
+                class="fw-semibold text-charcoal mb-2"
+                style="
+                  font-size: 0.96rem;
+                  letter-spacing: 0.01em;
+                "
+              >
+                Root Canal &amp; Endodontics
+              </p>
+
+              <ul class="doctor-highlights-list">
+                <li>MDS &ndash; Endodontics</li>
+                <li>Root Canal Specialist</li>
+                <li>Implant Expert</li>
+                <li>Pain-Free Treatment</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7">
+          <div class="text-center mb-4">
+            <span class="section-eyebrow mb-2">Family &amp; Community Care</span>
+            <h2 class="fw-semibold text-charcoal mb-2" style="font-size: clamp(1.65rem, 2.8vw, 2.15rem); letter-spacing: -0.015em;">
+              Exceptional Dental Care For Your Whole Family
+            </h2>
+            <p class="font-script text-lavender mb-0" style="font-size: clamp(1.85rem, 3vw, 2.35rem);">
+              Wave Dental Care
+            </p>
+          </div>
+
+          <div class="mx-auto text-bodygray" style="max-width: 630px; font-size: 0.96rem; line-height: 1.75;">
+            <p class="mb-3">
+              Your trusted dentists in Dutt Island, | Siripuram Junction Visakhapatnam brings convenient and stress-free dental care tailored to the busy lives of our community. Our modern clinic at Dutt Island, | Siripuram Junction Visakhapatnam is designed for everyone from busy commuters and families on the go, to patients needing easy accessibility or urgent care.
+            </p>
+            <p class="mb-0">
+              Need to find a dentist in Dutt Island, | Siripuram Junction Visakhapatnam? Call and book in to see one of the dentists today or
+              <button
+                type="button"
+                onclick="openBookingModal()"
+                class="btn btn-link p-0 align-baseline text-lavender fw-semibold text-decoration-underline"
+                style="font-size: inherit;"
+              >
+                book online
+              </button>
+              at Wave Dental Care.
+            </p>
+          </div>
+
+          <div class="mt-4 pt-2 text-center">
+            <button
+              type="button"
+              onclick="openBookingModal('', 'Dr. D. Prabhakar')"
+              class="btn btn-lavender"
+            >
+              BOOK NOW
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+4. EMERGENCY DENTAL APPOINTMENTS
+  ========================================================= -->
+  <section id="emergency" class="py-5 bg-white">
+    <div class="container py-3" style="max-width: 1220px;">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-12 col-lg-7 order-2 order-lg-1">
+          <div class="text-center mb-4">
+            <span class="section-eyebrow mb-2">Same-Day Priority</span>
+            <h2 class="fw-semibold text-charcoal mb-4" style="font-size: clamp(1.65rem, 2.8vw, 2.15rem); letter-spacing: -0.015em;">
+              Emergency Dental Appointments
+            </h2>
+            <button
+              type="button"
+              onclick="openBookingModal('Root Canal Treatment', 'Dr. V. G. Sahithi')"
+              class="btn btn-lavender"
+            >
+              BOOK NOW
+            </button>
+          </div>
+
+          <div class="mx-auto text-bodygray" style="max-width: 610px; font-size: 0.96rem; line-height: 1.75;">
+            <p class="mb-3">
+              We understand how painful and disruptive dental issues can be, and it is a priority to get you seen as quickly as possible.
+            </p>
+            <p class="mb-3">
+              From sudden toothaches to broken teeth or injuries, Wave Dental Care is here to help relieve your pain and get you back on track. Appointments are filled on a first-come, first-serve basis, so contact the clinic early to secure your spot.
+            </p>
+            <p class="mb-0">
+              Need urgent dental care today? Call Wave Dental Care or book online now to arrange your emergency dental appointment.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-5 order-1 order-lg-2">
+          <div class="photo-card-rounded bg-white">
+            <div class="aspect-emergency overflow-hidden">
+              <img
+                src="doc_mam.jpg"
+                onerror="this.src='https://placehold.co/760x800/EAE6F2/342647?text=Dr.+V.+G.+Sahithi'"
+                alt="Dr. V. G. Sahithi - BDS General & Cosmetic Dentist"
+                class="w-100 h-100 object-fit-cover"
+                style="object-position: top;"
+              />
+            </div>
+
+            <!-- Doctor Nameplate & Credentials Block -->
+            <div class="px-3 px-sm-4 py-4 text-center bg-white">
+              <span class="doctor-exp-pill mb-2">
+                <span class="doctor-exp-dot"></span>
+                12+ YEARS EXPERIENCE
+              </span>
+
+              <h3
+                class="fw-semibold text-charcoal mb-1"
+                style="
+                  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+                  letter-spacing: 0.02em;
+                "
+              >
+                Dr. V. G. Sahithi
+              </h3>
+
+              <p
+                class="fw-semibold text-lavender mb-0"
+                style="
+                  font-size: 0.94rem;
+                  letter-spacing: 0.04em;
+                "
+              >
+                BDS &middot; General &amp; Cosmetic Dentist
+              </p>
+
+              <hr
+                class="mx-auto my-3"
+                style="
+                  width: 78%;
+                  border: 0;
+                  height: 1.5px;
+                  background: linear-gradient(90deg, transparent, var(--champagne), var(--lavender), transparent);
+                  opacity: 0.75;
+                "
+              />
+
+              <p
+                class="fw-semibold text-charcoal mb-2"
+                style="
+                  font-size: 0.96rem;
+                  letter-spacing: 0.01em;
+                "
+              >
+                Smile Design &amp; Cosmetic Dentistry
+              </p>
+
+              <ul class="doctor-highlights-list">
+                <li>BDS &ndash; Dental Surgery</li>
+                <li>Smile Design Expert</li>
+                <li>Pediatric Dentistry</li>
+                <li>Orthodontics</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+5. THE TEAM (BIO MODAL)
+  ========================================================= -->
+  <section id="team" class="py-5 bg-ivory-tint border-top border-bottom" style="border-color: rgba(124, 102, 158, 0.12) !important;">
+    <div class="container py-3" style="max-width: 1220px;">
+      <span class="section-eyebrow mb-2">Experienced &amp; Caring</span>
+      <h2 class="fw-semibold text-charcoal mb-4" style="font-size: clamp(1.9rem, 3vw, 2.3rem); letter-spacing: -0.015em;">
+        The Team
+      </h2>
+
+      <div class="d-flex flex-wrap align-items-center gap-3 mb-5">
+        <button
+          id="tabBtnStaff"
+          type="button"
+          onclick="selectTeamCategory('staff')"
+          class="btn btn-lavender btn-lavender-sm px-4 py-2"
+        >
+          OUR TEAM
+        </button>
+      </div>
+
+      <div id="teamMembersGrid" class="row g-4 g-md-5">
+        <!-- Rendered via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+6. SERVICES (FILTER TABS + SINGLE-ROW CARDS WITH ARROWS)
+  ========================================================= -->
+  <section id="services" class="py-5 bg-white">
+    <div class="container-xxl py-4 px-4 px-sm-5" style="max-width: 1320px;">
+      <span class="section-eyebrow mb-2">Tailored Treatments</span>
+      <h2 class="fw-semibold text-charcoal mb-4" style="font-size: clamp(1.9rem, 3.2vw, 2.35rem); letter-spacing: -0.015em;">
+        Services
+      </h2>
+
+      <!-- Pill Filter Tabs -->
+      <div id="serviceFilterTabs" class="d-flex flex-wrap align-items-center gap-2 gap-sm-3 mb-5">
+        <button type="button" data-service-filter="ALL" onclick="selectServiceFilter('ALL')" class="btn btn-lavender btn-lavender-sm px-4 py-2">
+          ALL
+        </button>
+        <button type="button" data-service-filter="GENERAL & PREVENTIVE" onclick="selectServiceFilter('GENERAL & PREVENTIVE')" class="btn btn-pill-outline">
+          GENERAL &amp; PREVENTIVE
+        </button>
+        <button type="button" data-service-filter="RESTORATIVE & ROOT CANAL" onclick="selectServiceFilter('RESTORATIVE & ROOT CANAL')" class="btn btn-pill-outline">
+          RESTORATIVE &amp; ROOT CANAL
+        </button>
+        <button type="button" data-service-filter="COSMETIC & ORTHODONTICS" onclick="selectServiceFilter('COSMETIC & ORTHODONTICS')" class="btn btn-pill-outline">
+          COSMETIC &amp; ORTHODONTICS
+        </button>
+      </div>
+
+      <!-- Single-Row Cards with < and > Arrows -->
+      <div class="d-flex align-items-center">
+        <button
+          type="button"
+          onclick="scrollServices(-1)"
+          aria-label="Previous services"
+          class="btn carousel-arrow-btn flex-shrink-0 me-2 me-sm-3"
+        >
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <div id="servicesCarouselGrid" class="treatments-single-row flex-grow-1">
+          <!-- Rendered via JavaScript -->
+        </div>
+
+        <button
+          type="button"
+          onclick="scrollServices(1)"
+          aria-label="Next services"
+          class="btn carousel-arrow-btn flex-shrink-0 ms-2 ms-sm-3"
+        >
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+7. COMFORT AND CARE IN EVERY VISIT
+  ========================================================= -->
+  <section id="comfort" class="py-5 bg-white">
+    <div class="container py-3" style="max-width: 1220px;">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-12 col-lg-5">
+          <div class="photo-card-rounded aspect-tall-portrait">
+            <img
+              src="cleaning.jpeg"
+              onerror="this.src='https://placehold.co/720x860/EAE6F2/342647?text=Comfort+and+Care'"
+              alt="Dentist wearing surgical loupes treating patient wearing protective eyewear"
+              class="w-100 h-100 object-fit-cover"
+            />
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7">
+          <div class="text-center mb-4">
+            <span class="section-eyebrow mb-2">Modern Digital Dentistry</span>
+            <h2 class="fw-semibold text-charcoal mb-0" style="font-size: clamp(1.65rem, 2.8vw, 2.15rem); letter-spacing: -0.015em;">
+              Comfort and Care in Every Visit
+            </h2>
+          </div>
+
+          <div class="mx-auto text-bodygray" style="max-width: 610px; font-size: 0.96rem; line-height: 1.75;">
+            <p class="mb-3">
+              At Wave Dental Care, your comfort and wellbeing are our top priority. The clinic combines modern technology with personalised service to make every visit as smooth and as comfortable as possible.
+            </p>
+            <p class="mb-3">
+              The clinic offers online medical history and consent forms to cut down on paperwork, digital teeth scanning instead of messy impressions.
+            </p>
+            <p class="mb-3">
+              Whether you're here for a routine check-up, cosmetic dentistry, or emergency care, the focus is always on giving you the best experience and the highest level of care.
+            </p>
+            <p class="mb-0">
+              Looking for a dentist who invests in your smile? Call to book an appointment today or book online at Wave Dental Care.
+            </p>
+          </div>
+
+          <div class="mt-4 pt-2 text-center">
+            <button
+              type="button"
+              onclick="openBookingModal()"
+              class="btn btn-lavender"
+            >
+              BOOK NOW
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+8. YOUR SMILE, YOUR CONFIDENCE (RICH OVERLAY + 5 ACCORDIONS)
+  ========================================================= -->
+  <section id="confidence" class="confidence-section py-5">
+    <img
+      src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1920&q=80"
+      onerror="this.src='https://placehold.co/1920x900/2D213D/ffffff?text=Dental+Consultation'"
+      alt="Dentist and patient consultation background"
+      class="confidence-bg-img"
+    />
+    <div class="confidence-bg-overlay"></div>
+
+    <div class="container position-relative z-2 py-4 py-md-5" style="max-width: 1220px;">
+      <div class="row align-items-start g-4 g-lg-5">
+        <div class="col-12 col-lg-6 pt-lg-2 text-white">
+          <div class="text-center text-lg-start mb-4">
+            <span class="d-inline-block text-uppercase fw-semibold mb-2" style="color: #E2C58B; font-size: 0.76rem; letter-spacing: 0.15em;">
+              Healthy Smiles For Life
+            </span>
+            <h2 class="fw-semibold text-white mb-0" style="font-size: clamp(1.7rem, 2.8vw, 2.15rem); letter-spacing: -0.015em;">
+              Your Smile, Your Confidence
+            </h2>
+          </div>
+
+          <div style="color: rgba(255, 255, 255, 0.88); font-size: 0.96rem; line-height: 1.76;">
+            <p class="mb-3">
+              A healthy, confident smile leaves a lasting impression. That's why finding a professional, caring dentist is essential for maintaining strong teeth and healthy gums throughout life.
+            </p>
+            <p class="mb-3">
+              Wave Dental Care provides access to high-quality dental care in a modern, welcoming environment. From routine check-ups and preventive treatments to advanced cosmetic and restorative procedures, patients can receive care tailored to their individual needs, delivered with precision and attention to detail.
+            </p>
+            <p class="mb-0">
+              With a focus on innovation and patient comfort, the clinic combines state-of-the-art technology with trusted dental expertise to help keep every smile in its best condition. Whether it's maintaining everyday oral health, addressing a specific concern, or exploring treatment options to enhance a smile, Wave Dental Care is a trusted choice for families and individuals throughout Dutt Island, | Siripuram Junction Visakhapatnam.
+            </p>
+          </div>
+        </div>
+
+        <div id="confidenceAccordionList" class="col-12 col-lg-6 d-flex flex-column gap-3">
+          <!-- Rendered via JavaScript -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+9. TESTIMONIALS
+  ========================================================= -->
+  <section id="testimonials" class="py-5 bg-testimonials-transparent">
+    <div class="container py-4 py-md-5" style="max-width: 1220px;">
+      <div class="text-center mb-5">
+        <p
+          class="fw-bold text-uppercase mb-2"
+          style="font-size: 0.78rem; letter-spacing: 0.16em; color: var(--lavender);"
+        >
+          PATIENT STORIES
+        </p>
+        <h2 class="fw-semibold text-charcoal mb-2" style="font-size: clamp(1.9rem, 3vw, 2.3rem); letter-spacing: -0.015em;">
+          Testimonials
+        </h2>
+        <p class="text-bodygray mx-auto mb-0" style="max-width: 580px; font-size: 0.96rem;">
+          Hear from families and patients across Visakhapatnam who trust Wave Dental Studio with their smiles.
+        </p>
+      </div>
+
+      <div id="testimonialsGrid" class="row g-4 mx-auto" style="max-width: 1160px;">
+        <!-- Rendered via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+10. LOCATION & GOOGLE MAPS SECTION
+  ========================================================= -->
+  <section id="location-map" class="map-section-wrapper py-5">
+    <div class="container py-4" style="max-width: 1220px;">
+      <div class="text-center mb-5">
+        <p
+          class="fw-bold text-uppercase mb-2"
+          style="font-size: 0.78rem; letter-spacing: 0.16em; color: var(--lavender);"
+        >
+          CONVENIENTLY LOCATED IN VISAKHAPATNAM
+        </p>
+        <h2
+          class="fw-semibold text-charcoal mb-2"
+          style="font-size: clamp(1.9rem, 3vw, 2.3rem); letter-spacing: -0.015em;"
+        >
+          Find Wave Dental Care
+        </h2>
+        <p class="text-bodygray mx-auto mb-0" style="max-width: 580px; font-size: 0.96rem;">
+          Easy ground-level access and convenient patient care at Dutt Island, | Siripuram Junction Visakhapatnam.
+        </p>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+        <div class="col-12 col-lg-5 d-flex">
+          <div class="map-info-card p-4 p-sm-5 w-100 d-flex flex-column justify-content-between">
+            <div>
+              <span
+                class="badge rounded-pill px-3 py-2 mb-3 fw-semibold text-uppercase"
+                style="background-color: var(--lavender-soft); color: var(--lavender); font-size: 0.72rem; letter-spacing: 0.08em; border: 1px solid rgba(124, 102, 158, 0.2);"
+              >
+                Wave Dental Studio
+              </span>
+
+              <div class="d-flex align-items-start gap-3 mb-3">
+                <div
+                  class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 mt-1"
+                  style="width: 38px; height: 38px; background-color: var(--lavender-soft); color: var(--lavender);"
+                >
+                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="fw-semibold text-charcoal small text-uppercase mb-1" style="letter-spacing: 0.05em;">
+                    Clinic Address
+                  </p>
+                  <p class="text-bodygray small mb-0" style="line-height: 1.6;">
+                    Dutt Island, | Siripuram Junction Visakhapatnam
+                  </p>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-start gap-3 mb-4">
+                <div
+                  class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 mt-1"
+                  style="width: 38px; height: 38px; background-color: var(--lavender-soft); color: var(--lavender);"
+                >
+                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="fw-semibold text-charcoal small text-uppercase mb-1" style="letter-spacing: 0.05em;">
+                    Contact Us
+                  </p>
+                  <p class="small mb-0" style="line-height: 1.6;">
+                    <a href="tel:0732847112" class="text-charcoal fw-semibold text-decoration-none">
+                      +91 9502491506
+                    </a>
+                    <br />
+                    <a href="mailto:Wavedentalcare@gmail.com" class="text-lavender fw-medium text-decoration-none">
+                      Wavedentalcare@gmail.com
+                    </a>
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="p-3 rounded-3 mb-4"
+                style="background-color: var(--lavender-soft); border: 1px solid rgba(124, 102, 158, 0.2);"
+              >
+                <p class="fw-semibold text-charcoal small text-uppercase mb-2" style="letter-spacing: 0.05em;">
+                  Opening Hours
+                </p>
+                <ul class="list-unstyled small text-bodygray mb-0 d-flex flex-column gap-1">
+                  <li class="d-flex justify-content-between">
+                    <span>Mon – Fri</span>
+                    <span class="fw-semibold text-charcoal">8:00 AM – 9:00 PM</span>
+                  </li>
+                  <li class="d-flex justify-content-between">
+                    <span>Saturday</span>
+                    <span class="fw-semibold text-charcoal">8:00 AM – 9:00 PM</span>
+                  </li>
+                  <li class="d-flex justify-content-between">
+                    <span>Sunday</span>
+                    <span class="fw-semibold text-charcoal">8:00 AM – 9:00 PM</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 pt-1">
+              <a
+                href="https://www.google.com/maps/place/17%C2%B043'26.5%22N+83%C2%B019'05.4%22E/@17.7240183,83.3155822,839m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d17.7240183!4d83.3181571?hl=en&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-lavender btn-lavender-sm flex-grow-1 text-center"
+              >
+                GET DIRECTIONS
+              </a>
+              <button
+                type="button"
+                onclick="openBookingModal()"
+                class="btn btn-pill-outline flex-grow-1"
+              >
+                BOOK VISIT
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7 d-flex">
+          <div class="map-embed-frame w-100 h-100 position-relative">
+            <iframe
+              id="clinicMapIframe"
+              title="Wave Dental Care Location - Dutt Island, | Siripuram Junction Visakhapatnam"
+              src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3651.9828086268194!2d83.31558217517276!3d17.724018283221515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTfCsDQzJzI2LjUiTiA4M8KwMTknMDUuNCJF!5e0!3m2!1sen!2sin!4v1795946488137!5m2!1sen!2sin"
+              width="100%"
+              height="100%"
+              style="border: 0; min-height: 390px; width: 100%; display: block;"
+              allowfullscreen=""
+              loading="eager"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+11. CLINIC FOOTER (NO ANIMATION)
+  ========================================================= -->
+  <footer id="footer" class="wave-footer pt-5 pb-4">
+    <div class="container pt-3" style="max-width: 1220px;">
+      <div class="row g-4 g-lg-5 pb-5 border-bottom border-secondary border-opacity-25">
+        <div class="col-12 col-md-6 col-lg-3">
+          <a href="#" class="d-inline-flex align-items-center text-decoration-none text-white">
+            <span class="d-flex flex-column lh-1">
+              <span class="d-inline-flex align-items-baseline">
+                <img
+                  src="Wave Dental Studio.png"
+                  onerror="this.src='/Wave Dental Studio.png'"
+                  alt="Wave Dental Studio W Logo"
+                  class="wave-w-logo-footer"
+                /><span class="wave-ave-text-footer">ave</span>
+              </span>
+              <span class="fs-5 fw-bold text-lowercase d-inline-block" style="margin-top: 1px;">
+                dental studio
+              </span>
+            </span>
+          </a>
+          <p class="mt-3 small text-white-50" style="line-height: 1.65;">
+            Dutt Island | Siripuram Junction Visakhapatnam
+          </p>
+          <div class="mt-3">
+            <button
+              type="button"
+              onclick="openBookingModal()"
+              class="btn btn-lavender btn-lavender-sm"
+            >
+              BOOK ONLINE
+            </button>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <h4 class="small fw-semibold text-uppercase mb-3" style="letter-spacing: 0.08em; color: #E2C58B;">
+            Dental Services
+          </h4>
+          <ul class="list-unstyled d-flex flex-column gap-2 small">
+            <li><a href="#services" class="footer-link">Root Canal Treatment</a></li>
+            <li><a href="#services" class="footer-link">Braces &amp; Orthodontics</a></li>
+            <li><a href="#emergency" class="footer-link">Emergency Dental Appointments</a></li>
+            <li><a href="#services" class="footer-link">Cosmetic Dentistry &amp; Whitening</a></li>
+            <li><a href="#services" class="footer-link">Children's Dentistry &amp; CDBS</a></li>
+            <li><a href="#services" class="footer-link">DVA &amp; Mobility Assisted Care</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <h4 class="small fw-semibold text-uppercase mb-3" style="letter-spacing: 0.08em; color: #E2C58B;">
+            Opening Hours
+          </h4>
+          <ul class="list-unstyled d-flex flex-column gap-2 small text-white-50">
+            <li class="d-flex justify-content-between">
+              <span>Monday – Friday</span>
+              <span class="text-white">8:00 AM – 9:00 PM</span>
+            </li>
+            <li class="d-flex justify-content-between">
+              <span>Saturday</span>
+              <span class="text-white">8:00 AM – 9:00 PM</span>
+            </li>
+            <li class="d-flex justify-content-between">
+              <span>Sunday</span>
+              <span class="text-white">8:00 AM – 9:00 PM</span>
+            </li>
+          </ul>
+          <p class="mt-3 small mb-0" style="color: #E2C58B;">
+            Same-day emergency appointments reserved daily.
+          </p>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <h4 class="small fw-semibold text-uppercase mb-3" style="letter-spacing: 0.08em; color: #E2C58B;">
+            Visit Us in Visakhapatnam
+          </h4>
+          <div class="d-flex flex-column gap-2 small text-white-50">
+            <p class="d-flex align-items-start gap-2 mb-1">
+              <svg class="flex-shrink-0 mt-1" style="color: #E2C58B;" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Dutt Island | Siripuram Junction Visakhapatnam</span>
+            </p>
+            <p class="d-flex align-items-center gap-2 mb-1">
+              <svg class="flex-shrink-0" style="color: #E2C58B;" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <a href="tel:0732847112" class="footer-link fw-medium text-white">+91 9502491506</a>
+            </p>
+            <p class="d-flex align-items-center gap-2 mb-0">
+              <svg class="flex-shrink-0" style="color: #E2C58B;" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <a href="mailto:Wavedentalcare@gmail.com" class="footer-link">Wavedentalcare@gmail.com</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 d-flex flex-column flex-sm-row align-items-center justify-content-between small text-white-50 gap-2">
+        <p class="mb-0">&copy; 2026 Wave Dental Care. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+12. FLOATING SOCIAL ACTION BUTTONS
+  ========================================================= -->
+  <div aria-label="Floating social media links" class="floating-social-stack">
+    <a
+      href="https://wa.me/61732847112"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with Wave Dental Care on WhatsApp"
+      class="floating-social-btn floating-whatsapp"
+    >
+      <span class="floating-tooltip">WhatsApp Us</span>
+      <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.985L2 22l5.188-1.36a9.927 9.927 0 004.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.914 9.914 0 0019.08 4.92 9.903 9.903 0 0012.031 2zm5.814 14.274c-.245.691-1.425 1.321-1.976 1.404-.507.076-1.148.108-1.853-.116-.428-.136-.977-.317-1.681-.621-2.957-1.277-4.888-4.254-5.036-4.451-.147-.197-1.202-1.599-1.202-3.051 0-1.452.761-2.166 1.031-2.461.27-.295.59-.369.786-.369.197 0 .393.002.565.01.181.009.424-.069.663.506.245.59.835 2.042.908 2.19.074.147.123.319.025.516-.098.197-.147.319-.295.492-.147.172-.31.385-.442.516-.148.147-.301.307-.129.602.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.465.295.148.467.123.639-.074.172-.197.737-.861.934-1.156.197-.295.393-.246.663-.147.27.098 1.72.811 2.015.959.295.147.491.221.565.344.074.123.074.713-.171 1.404z" />
+      </svg>
+    </a>
+
+    <a
+      href="https://www.instagram.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Follow Wave Dental Care on Instagram"
+      class="floating-social-btn floating-instagram"
+    >
+      <span class="floating-tooltip">Instagram</span>
+      <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+      </svg>
+    </a>
+  </div>
+
+  <!-- =========================================================
+13. APPOINTMENT BOOKING MODAL (PAGE PALETTE FLOATING LABELS + LOADER)
+  ========================================================= -->
+  <div
+    id="bookingModalBackdrop"
+    class="wave-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    onclick="if (event.target === this) closeBookingModal();"
+  >
+    <div class="wave-booking-card rounded-4 p-4 p-sm-5 shadow-lg position-relative w-100" style="max-width: 720px;">
+      <button
+        type="button"
+        onclick="closeBookingModal()"
+        aria-label="Close booking modal"
+        class="btn-close position-absolute top-0 end-0 m-4"
+      ></button>
+
+      <!-- Form View -->
+      <div id="bookingFormView">
+        <div class="wave-booking-header-tint pe-4">
+          <span class="small fw-bold text-uppercase text-lavender" style="letter-spacing: 0.12em;">
+            Wave Dental Care
+          </span>
+          <h3 class="fs-4 fw-semibold text-charcoal mt-1 mb-1">
+            Book Your Appointment
+          </h3>
+          <p class="small text-bodygray mb-0">
+            Select your preferred clinician, service, and time below
+          </p>
+        </div>
+
+        <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="row g-3" novalidate>
+          <!-- 1. Full Name -->
+          <div class="col-12 col-sm-6">
+            <div class="wave-float-group">
+              <input
+                id="bookingName"
+                type="text"
+                required
+                placeholder=" "
+                class="wave-float-control"
+              />
+              <label for="bookingName" class="wave-float-label">Full Name</label>
+            </div>
+          </div>
+
+          <!-- 2. Phone Number -->
+          <div class="col-12 col-sm-6">
+            <div class="wave-float-group">
+              <input
+                id="bookingPhone"
+                type="tel"
+                inputmode="numeric"
+                maxlength="10"
+                required
+                placeholder=" "
+                class="wave-float-control"
+                oninput="validateTenDigitPhone(this)"
+              />
+              <label for="bookingPhone" class="wave-float-label">Phone Number (10 digits)</label>
+            </div>
+            <div id="bookingPhoneError" class="text-lavender-deep fw-medium small mt-1 d-none">
+              number must be 10 digits
+            </div>
+          </div>
+
+          <!-- 3. Preferred Dentist -->
+          <div class="col-12 col-sm-6">
+            <div class="wave-float-group">
+              <select id="bookingDentist" class="form-select wave-float-control">
+                <option>First Available Dentist</option>
+                <option>Dr. D. Prabhakar</option>
+                <option>Dr. V. G. Sahithi</option>
+                <option>Chloe Bennett</option>
+              </select>
+              <label for="bookingDentist" class="wave-float-label">Preferred Dentist</label>
+            </div>
+          </div>
+
+          <!-- 4. Service -->
+          <div class="col-12 col-sm-6">
+            <div class="wave-float-group">
+              <select id="bookingService" class="form-select wave-float-control">
+                <option>Teeth Cleaning &amp; Scaling</option>
+                <option>Root Canal Treatment</option>
+                <option>Teeth Whitening</option>
+                <option>Braces &amp; Orthodontics</option>
+                <option>Crowns &amp; Bridges</option>
+                <option>Dental Implants</option>
+                <option>Tooth Filling</option>
+                <option>Tooth Extraction</option>
+              </select>
+              <label for="bookingService" class="wave-float-label">Service</label>
+            </div>
+          </div>
+
+          <!-- 5. Preferred Date -->
+          <div class="col-12 col-sm-6">
+            <div class="wave-float-group">
+              <input
+                id="bookingDate"
+                type="date"
+                required
+                class="wave-float-control"
+              />
+              <label for="bookingDate" class="wave-float-label">Preferred Date</label>
+            </div>
+          </div>
+
+          <!-- 6. Preferred Time -->
+          <div class="col-12 col-sm-6">
+            <div class="wave-float-group">
+              <select id="bookingTime" class="form-select wave-float-control">
+                <option>Morning (8:30 AM – 11:30 AM)</option>
+                <option>Midday (11:30 AM – 2:30 PM)</option>
+                <option>Afternoon (2:30 PM – 5:15 PM)</option>
+              </select>
+              <label for="bookingTime" class="wave-float-label">Preferred Time</label>
+            </div>
+          </div>
+
+          <!-- 7. Optional Notes Box -->
+          <div class="col-12">
+            <div class="wave-float-group">
+              <textarea
+                id="bookingNotes"
+                rows="2"
+                placeholder=" "
+                class="wave-float-control wave-float-textarea"
+              ></textarea>
+              <label for="bookingNotes" class="wave-float-label">
+                Additional Notes (optional)
+              </label>
+            </div>
+          </div>
+
+          <div class="col-12 pt-3 d-flex justify-content-end gap-2">
+            <button
+              type="button"
+              onclick="closeBookingModal()"
+              class="btn btn-pill-outline"
+            >
+              Cancel
+            </button>
+            <button id="confirmBookingBtn" type="submit" class="btn btn-lavender btn-lavender-sm">
+              Confirm Booking
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Circular Progress Bar View -->
+      <div id="bookingLoadingView" class="d-none text-center py-5">
+        <div class="wave-circular-loader mx-auto mb-3" role="status" aria-label="Submitting booking"></div>
+        <h3 class="fs-5 fw-semibold text-charcoal mb-1">
+          Processing Your Appointment...
+        </h3>
+        <p class="small text-bodygray mb-0">
+          Please wait a moment while we check availability.
+        </p>
+      </div>
+
+      <!-- Error Message View -->
+      <div id="bookingErrorView" class="d-none text-center py-4">
+        <div
+          class="rounded-circle bg-champagne-soft text-lavender-deep d-flex align-items-center justify-content-center mx-auto mb-3"
+          style="width: 58px; height: 58px; border: 1.5px solid var(--champagne);"
+        >
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86l-8.48 14.7A1 1 0 002.67 20h18.66a1 1 0 00.86-1.44l-8.48-14.7a1 1 0 00-1.72 0z" />
+          </svg>
+        </div>
+        <h3 class="fs-4 fw-semibold text-charcoal">
+          Booking Could Not Be Completed
+        </h3>
+        <p id="bookingErrorMessage" class="small text-lavender-deep fw-semibold mt-2 mb-4" style="line-height: 1.65;"></p>
+        <div class="d-flex justify-content-center gap-2">
+          <button
+            type="button"
+            onclick="returnToBookingForm()"
+            class="btn btn-lavender btn-lavender-sm"
+          >
+            Fix Details
+          </button>
+          <button
+            type="button"
+            onclick="closeBookingModal()"
+            class="btn btn-pill-outline"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Success View -->
+      <div id="bookingSuccessView" class="d-none text-center py-2">
+        <div
+          class="rounded-circle bg-lavender-soft text-lavender d-flex align-items-center justify-content-center mx-auto mb-3"
+          style="width: 56px; height: 56px; border: 1.5px solid var(--lavender-pale);"
+        >
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+
+        <h3 class="fs-4 fw-semibold text-charcoal mb-1">
+          Appointment Request Received
+        </h3>
+        <p class="small text-bodygray mb-4">
+          Our reception team will call shortly to confirm your slot.
+        </p>
+
+        <div
+          id="bookingConfirmationSummary"
+          class="text-start rounded-3 p-3 p-sm-4 mx-auto mb-3"
+          style="max-width: 520px; background: linear-gradient(135deg, var(--lavender-soft) 0%, var(--champagne-soft) 100%); border: 1px solid rgba(124, 102, 158, 0.22);"
+        ></div>
+
+        <p class="small text-bodygray mb-3">
+          Need changes? Email
+          <a href="mailto:Wavedentalcare@gmail.com" class="text-lavender fw-semibold text-decoration-none">
+            Wavedentalcare@gmail.com
+          </a>
+          or call
+          <a href="tel: 9502491506" class="text-charcoal fw-semibold text-decoration-none">
+            +91 9502491506
+          </a>.
+        </p>
+
+        <button
+          type="button"
+          onclick="closeBookingModal()"
+          class="btn btn-lavender btn-lavender-sm px-5"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+14. BIO & SERVICE DETAIL MODAL
+  ========================================================= -->
+  <div
+    id="detailModalBackdrop"
+    class="wave-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    onclick="if (event.target === this) closeDetailModal();"
+  >
+    <div class="bg-white rounded-4 p-4 p-sm-5 shadow-lg position-relative w-100 text-center" style="max-width: 460px;">
+      <button
+        type="button"
+        onclick="closeDetailModal()"
+        aria-label="Close detail modal"
+        class="btn-close position-absolute top-0 end-0 m-4"
+      ></button>
+
+      <div
+        id="detailModalAvatarWrap"
+        class="rounded-circle overflow-hidden mx-auto mb-3 shadow-sm"
+        style="width: 96px; height: 96px; border: 2px solid var(--lavender-pale);"
+      >
+        <img
+          id="detailModalImage"
+          src=""
+          alt=""
+          class="w-100 h-100 object-fit-cover"
+          style="object-position: top;"
+        />
+        <video
+          id="detailModalVideo"
+          src=""
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          class="w-100 h-100 object-fit-cover d-none"
+        ></video>
+      </div>
+
+      <p id="detailModalRole" class="small fw-semibold text-uppercase text-lavender mb-1" style="letter-spacing: 0.1em;"></p>
+      <h3 id="detailModalTitle" class="fs-4 fw-semibold text-charcoal mb-3"></h3>
+      <p id="detailModalBody" class="small text-bodygray mb-4" style="line-height: 1.68;"></p>
+
+      <button
+        id="detailModalCtaBtn"
+        type="button"
+        class="btn btn-lavender btn-lavender-sm"
+      >
+        BOOK APPOINTMENT
+      </button>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Custom Interactive JavaScript (Module) -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>

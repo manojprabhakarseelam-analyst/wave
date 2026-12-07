@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="Wave Dental Studio.png">
+  <title>Admin Portal | Wave Dental Studio</title>
+
+  <!-- Google Fonts ('Plus Jakarta Sans', 'Outfit', & 'Alex Brush') -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    crossorigin="anonymous"
+  />
+
+  <!-- Custom Admin Styles -->
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       TOP HEADER BAR
+  ========================================================= -->
+  <header class="admin-header">
+    <div class="container-fluid px-3 px-sm-4 py-3">
+      <div class="row align-items-center g-2">
+        <!-- Left: Brand Lockup with Wavy "W" + "ave" + Static "dental care" -->
+        <div class="col-6 col-xl-auto ps-3 ps-sm-4 ps-xl-5">
+          <a
+            href="#top"
+            onclick="event.preventDefault();"
+            class="wave-brand-lockup d-inline-flex align-items-center text-decoration-none text-charcoal"
+          >
+            <span class="d-flex flex-column lh-1">
+              <span class="d-inline-flex align-items-baseline">
+                <img
+                  src="Wave Dental Studio.png"
+                  onerror="this.src='/Wave Dental Studio.png'"
+                  alt="Wave Dental Studio W Logo"
+                  class="wave-w-logo"
+                /><span class="wave-ave-text"><span class="wave-char" style="--i: 1;">a</span><span class="wave-char" style="--i: 2;">v</span><span class="wave-char" style="--i: 3;">e</span></span>
+              </span>
+              <span class="fs-5 fw-bold text-lowercase d-inline-block" style="margin-top: 1px; letter-spacing: -0.02em;">
+                dental care
+              </span>
+              <div class="d-flex align-items-center gap-2 mt-1">
+                <span
+                  class="badge rounded-pill text-uppercase fw-semibold"
+                  style="background-color: var(--lavender-soft); color: var(--lavender); font-size: 0.62rem; letter-spacing: 0.08em; border: 1px solid rgba(124, 102, 158, 0.2);"
+                >
+                  Admin Portal
+                </span>
+              </div>
+            </span>
+          </a>
+        </div>
+
+        <!-- Center: Search Bar (Visible when authenticated on Appointments tab) -->
+        <div id="headerSearchCol" class="d-none col-12 col-xl order-3 order-xl-2 justify-content-center px-xl-4 mx-xl-auto">
+          <div id="headerSearchWrapper" class="position-relative w-100" style="max-width: 500px;">
+            <div class="position-relative d-flex align-items-center">
+              <svg
+                class="position-absolute text-bodygray"
+                style="left: 1.1rem; pointer-events: none;"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"
+                />
+              </svg>
+              <input
+                id="adminSearchInput"
+                type="text"
+                oninput="handleSearchInputChange(this.value)"
+                onfocus="handleSearchFocus()"
+                placeholder="Search patient, phone, doctor..."
+                class="admin-search-input"
+              />
+            </div>
+
+            <div id="adminSuggestionsPopover" class="search-suggestions-popover d-none">
+              <!-- Populated dynamically via JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right End: + Add Appointment, Workspace Switcher & Logout Icon (Visible when authenticated) -->
+        <div id="headerActionsCol" class="d-none col-6 col-xl-auto order-2 order-xl-3 ms-auto flex-wrap align-items-center justify-content-end gap-2">
+          <button
+            id="headerAddAppointmentBtn"
+            type="button"
+            onclick="openNewAppointmentModal()"
+            class="btn btn-lavender btn-lavender-sm px-3 d-inline-flex align-items-center gap-1"
+          >
+            + Add Appointment
+          </button>
+
+          <button
+            id="switchToAppointmentsBtn"
+            type="button"
+            onclick="switchWorkspaceTab('appointments')"
+            class="btn workspace-nav-pill px-3 d-none"
+          >
+            Appointments
+          </button>
+
+          <button
+            id="switchToBillingBtn"
+            type="button"
+            onclick="switchWorkspaceTab('billing')"
+            class="btn workspace-nav-pill px-3"
+          >
+            Billing &amp; Invoices
+          </button>
+
+          <button
+            type="button"
+            title="Secure Logout"
+            aria-label="Secure Logout"
+            onclick="openLogoutModal()"
+            class="btn btn-logout-soft rounded-circle p-0 d-inline-flex align-items-center justify-content-center flex-shrink-0"
+            style="width: 36px; height: 36px;"
+          >
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT AREA
+  ========================================================= -->
+  <main class="flex-grow-1 d-flex align-items-center justify-content-center py-5 px-3 px-sm-4 position-relative">
+    <div class="w-100" style="max-width: 1240px;">
+
+      <!-- STEP 1: ADMIN EMAIL SIGN-IN -->
+      <section id="stepEmailSection" class="portal-card p-4 p-sm-5 mx-auto" style="max-width: 490px;">
+        <div class="text-center mb-4">
+          <div class="icon-badge-lavender mx-auto mb-3">
+            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"
+              />
+            </svg>
+          </div>
+          <p
+            class="text-uppercase fw-bold text-lavender mb-1"
+            style="font-size: 0.72rem; letter-spacing: 0.14em;"
+          >
+            Wave Dental Care
+          </p>
+          <h1 class="fs-3 fw-semibold text-charcoal mb-2">
+            Authorized Admin Access
+          </h1>
+          <p class="small text-bodygray mb-0">
+            Enter your authorized clinic admin email to receive a secure 6-digit verification OTP via email.
+          </p>
+        </div>
+
+        <form id="adminEmailForm" onsubmit="handleSendOtp(event)" class="d-flex flex-column gap-3">
+          <div>
+            <label for="adminEmailField" class="form-label small fw-semibold text-charcoal">
+              Admin Email Address
+            </label>
+            <input
+              id="adminEmailField"
+              type="email"
+              required
+              placeholder="admin@wavedentalcare.in"
+              class="form-control rounded-3 py-2.5 small"
+            />
+          </div>
+
+          <div id="adminEmailErrorBox" class="alert alert-danger py-2 px-3 small mb-0 rounded-3 d-none" role="alert">
+            <!-- Populated dynamically -->
+          </div>
+
+          <button
+            id="sendOtpSubmitBtn"
+            type="submit"
+            class="btn btn-lavender w-100 mt-1 d-flex align-items-center justify-content-center gap-2"
+          >
+            <span id="sendOtpSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+            <span id="sendOtpBtnLabel">Send 6-Digit OTP</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- STEP 2: 6-DIGIT OTP VERIFICATION -->
+      <section id="stepOtpSection" class="portal-card p-4 p-sm-5 mx-auto d-none" style="max-width: 490px;">
+        <div class="text-center mb-4">
+          <div class="icon-badge-lavender mx-auto mb-3">
+            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"
+              />
+            </svg>
+          </div>
+          <h2 class="fs-3 fw-semibold text-charcoal mb-1">
+            Enter Security OTP
+          </h2>
+          <p class="small text-bodygray mb-0">
+            A verification code has been dispatched to
+            <strong id="displayOtpEmail" class="text-charcoal"></strong>.
+          </p>
+          <div
+            id="demoOtpBadge"
+            class="mt-2 py-1.5 px-3 rounded-pill d-none small fw-semibold"
+            style="background-color: var(--lavender-soft); color: var(--charcoal); border: 1px solid var(--lavender-pale);"
+          >
+            Demo OTP Code: <span id="demoOtpCodeValue" class="font-monospace text-lavender"></span>
+          </div>
+        </div>
+
+        <div id="otpVerifyingSpinnerBox" class="text-center py-4 d-none">
+          <div class="spinner-border text-lavender mb-3" role="status">
+            <span class="visually-hidden">Verifying...</span>
+          </div>
+          <p class="small text-bodygray fw-medium mb-0">
+            Verifying security credentials...
+          </p>
+        </div>
+
+        <form id="adminOtpForm" onsubmit="handleVerifyOtp(event)" class="d-flex flex-column gap-3">
+          <div>
+            <label for="adminOtpField" class="form-label small fw-semibold text-charcoal">
+              6-Digit OTP Code
+            </label>
+            <input
+              id="adminOtpField"
+              type="text"
+              required
+              maxLength="6"
+              placeholder="••••••"
+              class="form-control rounded-3 py-2.5 text-center fs-5 font-monospace"
+              style="letter-spacing: 0.45em;"
+            />
+          </div>
+
+          <div id="adminOtpErrorBox" class="alert alert-danger py-2 px-3 small text-center mb-0 rounded-3 d-none" role="alert">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div id="resendOtpSuccessBox" class="alert alert-success py-2 px-3 small text-center fw-medium mb-0 rounded-3 d-none" role="status">
+            New OTP code sent successfully!
+          </div>
+
+          <button type="submit" class="btn btn-lavender w-100 mt-1">
+            Verify &amp; Open Dashboard
+          </button>
+
+          <div class="d-flex align-items-center justify-content-between pt-2 small">
+            <button
+              type="button"
+              onclick="handleBackToEmail()"
+              class="btn btn-link p-0 text-bodygray text-decoration-underline small"
+            >
+              Change Admin Email
+            </button>
+            <button
+              id="resendOtpBtn"
+              type="button"
+              onclick="handleResendOtp()"
+              class="btn btn-link p-0 text-lavender fw-semibold text-decoration-none small"
+            >
+              Resend OTP
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- STEP 3A: APPOINTMENTS DASHBOARD -->
+      <section id="dashboardAppointmentsSection" class="portal-card p-4 p-sm-5 d-none">
+        <div
+          class="d-flex flex-column flex-xxl-row align-items-xxl-center justify-content-between gap-3 pb-4 mb-4 border-bottom"
+          style="border-color: var(--lavender-pale);"
+        >
+          <div>
+            <p
+              class="text-uppercase fw-bold text-lavender mb-1"
+              style="font-size: 0.72rem; letter-spacing: 0.14em;"
+            >
+              Wave Dental Care | Clinic Operations
+            </p>
+            <h1 class="fs-3 fw-semibold text-charcoal mb-1">
+              Clinic Management &amp; Appointments
+            </h1>
+            <p class="small text-bodygray mb-0">
+              Overview of clinic operations, schedule management, and patient reservations.
+            </p>
+          </div>
+
+          <!-- Date Range (From / To) & Total Appointments Counter -->
+          <div class="d-flex flex-wrap flex-lg-nowrap align-items-center gap-2">
+            <div
+              class="d-flex flex-wrap flex-md-nowrap align-items-center gap-2 px-3 py-2 rounded-4"
+              style="background-color: #faf9fc; border: 1px solid var(--lavender-pale);"
+            >
+              <div class="d-flex align-items-center gap-1">
+                <label
+                  for="apptDateFrom"
+                  class="small fw-semibold text-uppercase text-bodygray mb-0"
+                  style="font-size: 0.68rem; letter-spacing: 0.05em;"
+                >
+                  From
+                </label>
+                <input
+                  id="apptDateFrom"
+                  type="date"
+                  onchange="handleDateRangeChange()"
+                  class="form-control form-control-sm rounded-pill px-2 py-1"
+                  style="width: 124px; font-size: 0.75rem;"
+                />
+              </div>
+
+              <div class="d-flex align-items-center gap-1">
+                <label
+                  for="apptDateTo"
+                  class="small fw-semibold text-uppercase text-bodygray mb-0"
+                  style="font-size: 0.68rem; letter-spacing: 0.05em;"
+                >
+                  To
+                </label>
+                <input
+                  id="apptDateTo"
+                  type="date"
+                  onchange="handleDateRangeChange()"
+                  class="form-control form-control-sm rounded-pill px-2 py-1"
+                  style="width: 124px; font-size: 0.75rem;"
+                />
+              </div>
+
+              <button
+                id="clearDateFilterBtn"
+                type="button"
+                onclick="clearDateFilter()"
+                title="Clear date filter"
+                class="btn btn-link p-0 px-1 text-bodygray text-decoration-none small d-none"
+              >
+                &times;
+              </button>
+            </div>
+
+            <div
+              class="px-3 py-2 rounded-4 d-inline-flex align-items-center gap-2 flex-shrink-0 text-nowrap"
+              style="background-color: var(--lavender-soft); border: 1px solid var(--lavender-pale);"
+            >
+              <span class="small fw-semibold text-uppercase text-bodygray" style="font-size: 0.7rem; letter-spacing: 0.06em;">
+                Total Appointments:
+              </span>
+              <span id="statTotalAppointments" class="fs-5 fw-bold text-charcoal">2</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="appointmentsBannerBox" class="alert alert-success py-2 px-3 small fw-medium rounded-3 mb-3 d-none" role="status">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <h2 class="fs-6 fw-semibold text-charcoal mb-0">
+            All Patient Reservations
+            <span class="fw-normal text-bodygray">
+              (Click any row to view details, double-click to select)
+            </span>
+          </h2>
+
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <div
+              id="multiSelectionBar"
+              class="d-none align-items-center gap-2 px-3 py-1 rounded-pill"
+              style="background-color: var(--lavender-soft); border: 1px solid var(--lavender-pale);"
+            >
+              <span id="selectedCountLabel" class="small fw-semibold text-charcoal">
+                0 selected
+              </span>
+              <button
+                id="toggleSelectAllBtn"
+                type="button"
+                onclick="toggleSelectAllVisible()"
+                class="btn btn-soft-outline py-1 px-3"
+                style="font-size: 0.68rem;"
+              >
+                Select All
+              </button>
+              <button
+                id="bulkDeleteActionBtn"
+                type="button"
+                onclick="openBulkDeleteModal()"
+                class="btn btn-logout-soft py-1 px-3"
+                style="font-size: 0.68rem;"
+              >
+                Delete (0)
+              </button>
+              <button
+                type="button"
+                onclick="clearRowSelection()"
+                title="Cancel selection"
+                class="btn btn-link p-0 px-1 text-bodygray text-decoration-none small"
+              >
+                &times;
+              </button>
+            </div>
+
+            <button
+              id="clearSearchInlineBtn"
+              type="button"
+              onclick="clearSearchFilter()"
+              class="btn btn-link p-0 small text-lavender fw-semibold text-decoration-none d-none"
+            >
+              Clear Search
+            </button>
+          </div>
+        </div>
+
+        <div class="table-responsive admin-table-wrap">
+          <table class="table admin-table mb-0" style="user-select: none;">
+            <thead>
+              <tr id="appointmentsTableHeadRow">
+                <!-- Dynamically rendered -->
+              </tr>
+            </thead>
+            <tbody id="appointmentsTableBody">
+              <!-- Dynamically rendered -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- STEP 3B: BILLING & INVOICES WORKSPACE -->
+      <section id="dashboardBillingSection" class="portal-card p-4 p-sm-5 d-none">
+        <div
+          class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 pb-4 mb-4 border-bottom"
+          style="border-color: #e6e0f0;"
+        >
+          <div>
+            <p
+              class="text-uppercase fw-bold text-lavender mb-1"
+              style="font-size: 0.72rem; letter-spacing: 0.14em;"
+            >
+              Wave Dental Care &bull; Daily Sales &amp; Ledger
+            </p>
+            <h1 class="fs-3 fw-semibold text-charcoal mb-1">
+              Patient Billing &amp; Invoices
+            </h1>
+            <p class="small text-bodygray mb-0">
+              Track day-wise sales in &#8377;, issue dental invoices, and print receipts.
+            </p>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center gap-2 flex-shrink-0">
+            <input
+              id="salesLookupDate"
+              type="date"
+              aria-label="Billing Date"
+              onchange="updateDailySalesSummary()"
+              class="form-control sales-date-control"
+            />
+            <button
+              id="totalRevenueToggleBtn"
+              type="button"
+              onclick="toggleTotalRevenueView()"
+              class="btn btn-soft-outline"
+            >
+              Total Revenue
+            </button>
+          </div>
+        </div>
+
+        <div id="invoiceBannerBox" class="alert alert-success py-2 px-3 small fw-medium rounded-3 mb-4 d-none" role="status">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div id="dailySalesLookupSection" class="mb-4">
+          <div class="row g-3">
+            <div class="col-12 col-md-4">
+              <div class="billing-kpi-card h-100">
+                <div class="small fw-semibold text-bodygray mb-1">Sales</div>
+                <div id="dailyTotalSalesValue" class="fs-4 fw-bold text-lavender">&#8377;0.00</div>
+                <div class="small text-bodygray mt-1">Billed on selected date</div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="billing-kpi-card h-100">
+                <div class="small fw-semibold text-bodygray mb-1">Paid on Date</div>
+                <div id="dailyCollectedSalesValue" class="fs-4 fw-bold text-success">&#8377;0.00</div>
+                <div class="small text-success mt-1">Collected on selected date</div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="billing-kpi-card is-champagne h-100">
+                <div class="small fw-semibold text-bodygray mb-1">Pending / Bills</div>
+                <div id="dailyPendingAndCountValue" class="fs-4 fw-bold text-charcoal">&#8377;0.00 (0)</div>
+                <div class="small text-bodygray mt-1">Unpaid balance &amp; bill count</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="totalRevenueBreakdownSection" class="row g-3 mb-4 d-none">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="billing-kpi-card h-100">
+              <div class="small fw-semibold text-bodygray mb-1">Current Revenue</div>
+              <div id="kpiCurrentRevenue" class="fs-4 fw-bold text-lavender">&#8377;0.00</div>
+              <div class="small text-bodygray mt-1">Total billed value</div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="billing-kpi-card h-100">
+              <div class="small fw-semibold text-bodygray mb-1">Collected Revenue</div>
+              <div id="kpiCollectedRevenue" class="fs-4 fw-bold text-success">&#8377;0.00</div>
+              <div class="small text-success mt-1">Paid invoices</div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="billing-kpi-card is-champagne h-100">
+              <div class="small fw-semibold text-bodygray mb-1">Pending Revenue</div>
+              <div id="kpiPendingBalance" class="fs-4 fw-bold text-charcoal">&#8377;0.00</div>
+              <div class="small text-bodygray mt-1">Unpaid invoices</div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="billing-kpi-card h-100">
+              <div class="small fw-semibold text-bodygray mb-1">Total Invoices</div>
+              <div id="kpiTotalInvoices" class="fs-4 fw-bold text-charcoal">0</div>
+              <div class="small text-bodygray mt-1">All recorded bills</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3">
+          <div id="billingFilterTabs" class="d-flex flex-wrap gap-2">
+            <button type="button" data-billing-status="ALL" onclick="selectBillingStatusFilter('ALL')" class="btn btn-lavender btn-lavender-sm px-3 py-2">
+              All
+            </button>
+            <button type="button" data-billing-status="Paid" onclick="selectBillingStatusFilter('Paid')" class="btn btn-soft-outline py-2 px-3">
+              Paid
+            </button>
+            <button type="button" data-billing-status="Pending" onclick="selectBillingStatusFilter('Pending')" class="btn btn-soft-outline py-2 px-3">
+              Pending
+            </button>
+          </div>
+
+          <div style="max-width: 300px; width: 100%;">
+            <input
+              id="billingSearchInput"
+              type="text"
+              oninput="renderInvoicesTable()"
+              placeholder="Search invoice, patient, doctor..."
+              class="form-control rounded-pill px-3 py-2 small"
+              style="background-color: var(--lavender-soft); border-color: #dfd7ec;"
+            />
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="table admin-table mb-0">
+            <thead>
+              <tr>
+                <th>Invoice #</th>
+                <th>Patient</th>
+                <th>Clinician</th>
+                <th>Gross</th>
+                <th>Net Payable</th>
+                <th>Paid</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="invoicesTableBody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================= -->
+  <footer class="admin-footer py-4 text-center small position-relative">
+    <div class="container-xxl px-3 px-sm-5 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
+      <span>&copy; 2026 Wave Dental Care. Secure Admin Environment.</span>
+      <span style="color: #E2C58B;">Wave Dental Care | Wave Dental Studio</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL 1: PATIENT RECORD DETAILS, RESCHEDULE & NEXT SITTING
+  ========================================================= -->
+  <div
+    id="patientDetailsModal"
+    class="admin-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    onclick="if (event.target === this) closePatientDetailsModal();"
+  >
+    <div class="admin-modal-card inv-unified-card p-4 p-sm-5" style="max-width: 560px;">
+      <button
+        type="button"
+        onclick="closePatientDetailsModal()"
+        aria-label="Close patient details modal"
+        class="btn-close position-absolute top-0 end-0 m-4"
+      ></button>
+
+      <div class="inv-section-card d-flex flex-column gap-4">
+        <div class="inv-header-strip pe-4 text-center">
+          <div class="icon-badge-lavender mx-auto mb-2" style="width: 3rem; height: 3rem;">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
+              />
+            </svg>
+          </div>
+          <h3 class="fs-4 fw-semibold text-charcoal mb-1">
+            Patient Record Details
+          </h3>
+          <p class="small text-bodygray mb-0">
+            Review full details or reschedule/book next sitting below.
+          </p>
+        </div>
+
+        <div>
+          <span class="text-uppercase fw-bold text-lavender-deep d-block mb-2" style="font-size: 0.7rem; letter-spacing: 0.08em;">
+            Patient Summary
+          </span>
+
+          <div
+            class="p-3 rounded-3 small d-flex flex-column gap-2"
+            style="background-color: var(--lavender-soft); border: 1px solid var(--lavender-pale);"
+          >
+            <div class="d-flex justify-content-between pb-2 border-bottom" style="border-color: var(--lavender-pale);">
+              <span class="text-bodygray">Patient Full Name:</span>
+              <span id="detailModalName" class="fw-semibold text-charcoal"></span>
+            </div>
+            <div class="d-flex justify-content-between pb-2 border-bottom" style="border-color: var(--lavender-pale);">
+              <span class="text-bodygray">Phone Number:</span>
+              <span id="detailModalPhone" class="font-monospace fw-semibold text-charcoal"></span>
+            </div>
+            <div class="d-flex justify-content-between pb-2 border-bottom" style="border-color: var(--lavender-pale);">
+              <span class="text-bodygray">Treatment Service:</span>
+              <span id="detailModalService" class="fw-semibold text-lavender"></span>
+            </div>
+            <div class="d-flex justify-content-between pb-2 border-bottom" style="border-color: var(--lavender-pale);">
+              <span class="text-bodygray">Treating Doctor:</span>
+              <span id="detailModalDoctor" class="fw-medium text-charcoal"></span>
+            </div>
+            <div class="d-flex justify-content-between pb-2 border-bottom" style="border-color: var(--lavender-pale);">
+              <span class="text-bodygray">Current Date &amp; Slot:</span>
+              <span id="detailModalDateTime" class="fw-semibold text-charcoal"></span>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span class="text-bodygray">Special Notes:</span>
+              <span id="detailModalNotes" class="text-bodygray fst-italic"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="inv-divider"></div>
+
+        <div>
+          <span class="text-uppercase fw-bold text-lavender-deep d-block mb-3" style="font-size: 0.7rem; letter-spacing: 0.08em;">
+            Schedule &amp; Actions
+          </span>
+
+          <form onsubmit="handleDetailsSubmit(event)" class="d-flex flex-column gap-3">
+            <div class="d-flex gap-2">
+              <button
+                id="modeRescheduleBtn"
+                type="button"
+                onclick="setDetailsModalMode('reschedule')"
+                class="patient-action-btn is-primary"
+              >
+                Reschedule Current
+              </button>
+              <button
+                id="modeNextSittingBtn"
+                type="button"
+                onclick="setDetailsModalMode('next')"
+                class="patient-action-btn is-secondary"
+              >
+                Book Next Sitting
+              </button>
+            </div>
+
+            <div id="rescheduleFieldsGroup" class="row g-3 pt-1">
+              <div class="col-12 col-sm-6">
+                <div class="inv-float-group">
+                  <input id="rescheduleDateInput" type="date" required class="inv-float-control" />
+                  <label for="rescheduleDateInput" class="inv-float-label">New Date</label>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <div class="inv-float-group">
+                  <select id="rescheduleSlotSelect" class="form-select inv-float-control">
+                    <option value="09:00 AM - 10:30 AM">09:00 AM - 10:30 AM</option>
+                    <option value="11:00 AM - 12:30 PM">11:00 AM - 12:30 PM</option>
+                    <option value="02:00 PM - 03:30 PM">02:00 PM - 03:30 PM</option>
+                    <option value="04:30 PM - 06:00 PM">04:30 PM - 06:00 PM</option>
+                    <option value="06:30 PM - 08:00 PM">06:30 PM - 08:00 PM</option>
+                  </select>
+                  <label for="rescheduleSlotSelect" class="inv-float-label">New Slot</label>
+                </div>
+              </div>
+            </div>
+
+            <div id="nextSittingFieldsGroup" class="row g-3 pt-1 d-none">
+              <div class="col-12 col-sm-6">
+                <div class="inv-float-group">
+                  <input id="nextSittingDateInput" type="date" class="inv-float-control" />
+                  <label for="nextSittingDateInput" class="inv-float-label">Next Sitting Date</label>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <div class="inv-float-group">
+                  <select id="nextSittingSlotSelect" class="form-select inv-float-control">
+                    <option value="09:00 AM - 10:30 AM">09:00 AM - 10:30 AM</option>
+                    <option value="11:00 AM - 12:30 PM">11:00 AM - 12:30 PM</option>
+                    <option value="02:00 PM - 03:30 PM">02:00 PM - 03:30 PM</option>
+                    <option value="04:30 PM - 06:00 PM">04:30 PM - 06:00 PM</option>
+                    <option value="06:30 PM - 08:00 PM">06:30 PM - 08:00 PM</option>
+                  </select>
+                  <label for="nextSittingSlotSelect" class="inv-float-label">Next Sitting Slot</label>
+                </div>
+              </div>
+            </div>
+
+            <div id="detailsSuccessBanner" class="alert alert-success py-2 px-3 small text-center fw-medium mb-0 rounded-3 d-none" role="status">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="d-flex gap-2 mt-1">
+              <button id="detailsSubmitBtn" type="submit" class="patient-action-btn is-primary">
+                Save &amp; Reschedule
+              </button>
+              <button
+                type="button"
+                onclick="generateBillFromSelectedPatient()"
+                class="patient-action-btn is-secondary"
+              >
+                Generate Bill
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1B: SEARCHED PATIENT FULL PROFILE (DETAILS, APPOINTMENTS & BILLING)
+  ========================================================= -->
+  <div
+    id="patientDirectoryProfileModal"
+    class="admin-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    onclick="if (event.target === this) closePatientDirectoryModal();"
+  >
+    <div class="admin-modal-card inv-unified-card p-4 p-sm-5" style="max-width: 780px;">
+      <button
+        type="button"
+        onclick="closePatientDirectoryModal()"
+        aria-label="Close patient profile modal"
+        class="btn-close position-absolute top-0 end-0 m-4"
+      ></button>
+
+      <div id="patientDirectoryProfileContent" class="d-flex flex-column gap-4">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: ADD NEW APPOINTMENT
+  ========================================================= -->
+  <div
+    id="newAppointmentModal"
+    class="admin-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    onclick="if (event.target === this) closeNewAppointmentModal();"
+  >
+    <div class="admin-modal-card inv-unified-card p-4 p-sm-5" style="max-width: 780px;">
+      <button
+        type="button"
+        onclick="closeNewAppointmentModal()"
+        aria-label="Close new appointment modal"
+        class="btn-close position-absolute top-0 end-0 m-4"
+      ></button>
+
+      <div id="newApptFormView">
+        <div class="inv-header-strip pe-4 mb-4">
+          <span
+            class="text-uppercase fw-bold text-lavender d-block mb-1"
+            style="font-size: 0.72rem; letter-spacing: 0.14em;"
+          >
+            Wave Dental Care &bull; Clinic Schedule
+          </span>
+          <h3 class="fs-4 fw-semibold text-charcoal mb-1">
+            Add New Appointment
+          </h3>
+          <p class="small text-bodygray mb-0">
+            Enter patient details to record a new clinic reservation.
+          </p>
+        </div>
+
+        <form id="newAppointmentForm" onsubmit="handleNewAppointmentSubmit(event)" class="inv-section-card row g-3" novalidate>
+          <div class="col-12 col-sm-6">
+            <div class="inv-float-group">
+              <input
+                id="newApptName"
+                type="text"
+                required
+                placeholder=" "
+                class="inv-float-control"
+              />
+              <label for="newApptName" class="inv-float-label">Patient Full Name</label>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <div class="inv-float-group">
+              <input
+                id="newApptPhone"
+                type="tel"
+                inputmode="numeric"
+                maxlength="10"
+                required
+                placeholder=" "
+                class="inv-float-control font-monospace"
+                oninput="validateNewApptTenDigitPhone(this)"
+              />
+              <label for="newApptPhone" class="inv-float-label">Phone Number (10 digits)</label>
+            </div>
+            <div id="newApptPhoneInlineError" class="text-danger small fw-medium mt-1 d-none">
+              number must be 10 digits
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <div class="inv-float-group">
+              <select id="newApptService" class="form-select inv-float-control">
+                <option value="Advanced Dental Implants">Advanced Dental Implants</option>
+                <option value="Orthodontics & Aligners">Orthodontics &amp; Aligners</option>
+                <option value="Laser Smile Makeover">Laser Smile Makeover</option>
+                <option value="Painless Root Canal">Painless Root Canal</option>
+              </select>
+              <label for="newApptService" class="inv-float-label">Treatment Service</label>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <div class="inv-float-group">
+              <select id="newApptDoctor" class="form-select inv-float-control">
+                <option value="Any Available Expert">Any Available Expert</option>
+                <option value="Dr Ralph">Dr Ralph</option>
+                <option value="Dr Reema Sadeq">Dr Reema Sadeq</option>
+                <option value="Dr Diba Chadami">Dr Diba Chadami</option>
+              </select>
+              <label for="newApptDoctor" class="inv-float-label">Treating Doctor</label>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <div class="inv-float-group">
+              <input
+                id="newApptDate"
+                type="date"
+                required
+                class="inv-float-control"
+              />
+              <label for="newApptDate" class="inv-float-label">Preferred Date</label>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6">
+            <div class="inv-float-group">
+              <select id="newApptSlot" class="form-select inv-float-control">
+                <option value="09:00 AM - 10:30 AM">09:00 AM - 10:30 AM</option>
+                <option value="11:00 AM - 12:30 PM">11:00 AM - 12:30 PM</option>
+                <option value="02:00 PM - 03:30 PM">02:00 PM - 03:30 PM</option>
+                <option value="04:30 PM - 06:00 PM">04:30 PM - 06:00 PM</option>
+                <option value="06:30 PM - 08:00 PM">06:30 PM - 08:00 PM</option>
+              </select>
+              <label for="newApptSlot" class="inv-float-label">Time Slot</label>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="inv-float-group">
+              <input
+                id="newApptNotes"
+                type="text"
+                placeholder=" "
+                class="inv-float-control"
+              />
+              <label for="newApptNotes" class="inv-float-label">Special Notes / Remarks (optional)</label>
+            </div>
+            <div id="newApptInlineErrorBanner" class="alert alert-danger py-2 px-3 small fw-semibold mt-2 mb-0 rounded-3 d-none" role="alert">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="col-12 pt-2 d-flex justify-content-end gap-2">
+            <button
+              type="button"
+              onclick="closeNewAppointmentModal()"
+              class="btn btn-soft-outline"
+            >
+              Cancel
+            </button>
+            <button id="saveNewApptBtn" type="submit" class="btn btn-lavender btn-lavender-sm">
+              Save New Appointment
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="newApptLoadingView" class="inv-section-card text-center py-5 d-none">
+        <div class="wave-circular-loader mx-auto mb-3" role="status" aria-label="Saving appointment"></div>
+        <h4 class="fs-5 fw-semibold text-charcoal mb-1">
+          Booking New Appointment...
+        </h4>
+        <p class="small text-bodygray mb-0">
+          Checking schedule availability and saving patient reservation.
+        </p>
+      </div>
+
+      <div id="newApptErrorView" class="inv-section-card text-center py-4 d-none">
+        <div
+          class="rounded-circle bg-champagne-soft text-lavender-deep d-flex align-items-center justify-content-center mx-auto mb-3"
+          style="width: 56px; height: 56px; border: 1.5px solid var(--champagne);"
+        >
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86l-8.48 14.7A1 1 0 002.67 20h18.66a1 1 0 00.86-1.44l-8.48-14.7a1 1 0 00-1.72 0z" />
+          </svg>
+        </div>
+        <h4 class="fs-5 fw-semibold text-charcoal mb-1">
+          Appointment Could Not Be Saved
+        </h4>
+        <div id="newApptErrorBar" class="alert alert-danger py-2 px-3 small fw-semibold mt-2 mb-4 rounded-3" role="alert">
+          number must be 10 digits
+        </div>
+        <div class="d-flex justify-content-center gap-2">
+          <button
+            type="button"
+            onclick="returnToNewApptForm()"
+            class="btn btn-lavender btn-lavender-sm"
+          >
+            Fix Details
+          </button>
+          <button
+            type="button"
+            onclick="closeNewAppointmentModal()"
+            class="btn btn-soft-outline"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+
+      <div id="newApptSuccessView" class="inv-section-card text-center py-4 d-none">
+        <div
+          class="rounded-circle bg-lavender-soft text-lavender d-flex align-items-center justify-content-center mx-auto mb-3"
+          style="width: 56px; height: 56px; border: 1.5px solid var(--lavender-pale);"
+        >
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h4 class="fs-4 fw-semibold text-charcoal mb-1">
+          Appointment Confirmed!
+        </h4>
+        <p class="small text-bodygray mb-3">
+          New patient visit has been scheduled and added to the appointments list.
+        </p>
+        <div id="newApptSummaryBox" class="inv-total-summary text-start small mb-4">
+          <!-- Populated dynamically -->
+        </div>
+        <button
+          type="button"
+          onclick="closeNewAppointmentModal()"
+          class="btn btn-lavender btn-lavender-sm px-5"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: SECURE LOGOUT CONFIRMATION
+  ========================================================= -->
+  <div
+    id="logoutConfirmModal"
+    class="admin-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    onclick="if (!isLoggingOut && event.target === this) closeLogoutModal();"
+  >
+    <div class="admin-modal-card p-4 p-sm-5 text-center" style="max-width: 400px;">
+      <div
+        class="icon-badge-lavender mx-auto mb-3"
+        style="background-color: #fdf2f4; border-color: #f6ccd5; color: #b42348;"
+      >
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"
+          />
+        </svg>
+      </div>
+
+      <div id="logoutPromptView">
+        <h3 class="fs-5 fw-semibold text-charcoal mb-1">
+          Confirm Logout
+        </h3>
+        <p class="small text-bodygray mb-4">
+          Are you sure you want to log out of the admin portal?
+        </p>
+        <div class="row g-2">
+          <div class="col-6">
+            <button
+              type="button"
+              onclick="closeLogoutModal()"
+              class="btn btn-soft-outline w-100"
+            >
+              No
+            </button>
+          </div>
+          <div class="col-6">
+            <button
+              type="button"
+              onclick="executeLogout()"
+              class="btn btn-logout-soft w-100"
+            >
+              Yes, Logout
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="logoutLoadingView" class="py-3 d-none">
+        <div class="spinner-border text-lavender mb-3" role="status">
+          <span class="visually-hidden">Signing out...</span>
+        </div>
+        <p class="small text-bodygray fw-medium mb-0">
+          Signing out securely...
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: CREATE ITEMISED DENTAL INVOICE
+  ========================================================= -->
+  <div
+    id="createInvoiceModal"
+    class="admin-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    onclick="if (!isIssuingInvoice && event.target === this) closeCreateInvoiceModal();"
+  >
+    <div class="admin-modal-card inv-unified-card p-4 p-sm-5" style="max-width: 860px;">
+      <button
+        type="button"
+        onclick="closeCreateInvoiceModal()"
+        aria-label="Close invoice generator"
+        class="btn-close position-absolute top-0 end-0 m-4"
+      ></button>
+
+      <div id="createInvoiceLoadingView" class="inv-section-card text-center py-5 d-none">
+        <div class="wave-circular-loader mx-auto mb-3" role="status" aria-label="Issuing invoice"></div>
+        <h4 id="createInvoiceLoadingTitle" class="fs-5 fw-semibold text-charcoal mb-1">
+          Issuing Invoice &amp; Saving to Database...
+        </h4>
+        <p id="createInvoiceLoadingSubtitle" class="small text-bodygray mb-0">
+          Recording billing details and preparing printable receipt.
+        </p>
+      </div>
+
+      <div id="createInvoiceFormView">
+        <div class="inv-header-strip pe-4 mb-4">
+          <span
+            class="text-uppercase fw-bold text-lavender d-block mb-1"
+            style="font-size: 0.7rem; letter-spacing: 0.14em;"
+          >
+            Wave Dental Care &bull; Clinic Billing
+          </span>
+          <h3 class="fs-4 fw-semibold text-charcoal mb-1">
+            Create Itemised Patient Invoice
+          </h3>
+          <p class="small text-bodygray mb-0">
+            Record patient details, add dental procedures, and generate a receipt in &#8377;.
+          </p>
+        </div>
+
+        <form id="createInvoiceForm" onsubmit="handleCreateInvoiceSubmit(event)" class="d-flex flex-column gap-3">
+          <div class="inv-section-card">
+            <div class="mb-3">
+              <span class="text-uppercase fw-bold text-lavender-deep d-block" style="font-size: 0.72rem; letter-spacing: 0.08em;">
+                1. Patient &amp; Visit Information
+              </span>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-12 col-sm-6">
+                <div class="inv-float-group">
+                  <input
+                    id="invPatientName"
+                    type="text"
+                    required
+                    placeholder=" "
+                    class="inv-float-control"
+                  />
+                  <label for="invPatientName" class="inv-float-label">Patient Full Name</label>
+                </div>
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <div class="inv-float-group">
+                  <input
+                    id="invPatientPhone"
+                    type="tel"
+                    inputmode="numeric"
+                    maxlength="10"
+                    required
+                    placeholder=" "
+                    oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10)"
+                    class="inv-float-control font-monospace"
+                  />
+                  <label for="invPatientPhone" class="inv-float-label">Phone Number (10 Digits)</label>
+                </div>
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <div class="inv-float-group">
+                  <select id="invDoctor" class="form-select inv-float-control">
+                    <option value="Dr Ralph">Dr Ralph</option>
+                    <option value="Dr Reema Sadeq">Dr Reema Sadeq</option>
+                    <option value="Dr Diba Chadami">Dr Diba Chadami</option>
+                  </select>
+                  <label for="invDoctor" class="inv-float-label">Treating Dentist</label>
+                </div>
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <div class="inv-float-group">
+                  <input
+                    id="invDate"
+                    type="date"
+                    required
+                    class="inv-float-control"
+                  />
+                  <label for="invDate" class="inv-float-label">Invoice Date</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="inv-section-card">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+              <div>
+                <span class="text-uppercase fw-bold text-lavender-deep d-block" style="font-size: 0.72rem; letter-spacing: 0.08em;">
+                  2. Dental Procedures
+                </span>
+                <span class="small text-bodygray" style="font-size: 0.78rem;">
+                  Add one or more treatments performed during this visit
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onclick="addDraftInvoiceItem()"
+                class="btn-add-procedure flex-shrink-0"
+              >
+                <span style="font-size: 0.95rem; line-height: 1;">+</span> Add Procedure
+              </button>
+            </div>
+
+            <div id="invoiceLineItemsList" class="d-flex flex-column gap-2">
+              <!-- Populated dynamically via JavaScript -->
+            </div>
+          </div>
+
+          <div class="inv-section-card">
+            <div class="mb-3">
+              <span class="text-uppercase fw-bold text-lavender-deep d-block" style="font-size: 0.72rem; letter-spacing: 0.08em;">
+                3. Payment &amp; Settlement
+              </span>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-6 col-sm-6 col-lg-3">
+                <div class="inv-float-group">
+                  <input
+                    id="invPayingNow"
+                    type="number"
+                    min="0"
+                    step="1"
+                    value="500"
+                    placeholder=" "
+                    oninput="handlePayingNowInput(this.value)"
+                    class="inv-float-control fw-semibold text-success"
+                  />
+                  <label for="invPayingNow" class="inv-float-label">Paying Now (&#8377;)</label>
+                </div>
+              </div>
+
+              <div class="col-6 col-sm-6 col-lg-3">
+                <div class="inv-float-group">
+                  <input
+                    id="invTotalAmount"
+                    type="number"
+                    min="0"
+                    step="1"
+                    value="500"
+                    placeholder=" "
+                    oninput="handleManualTotalAmountInput(this.value)"
+                    class="inv-float-control fw-semibold text-charcoal"
+                  />
+                  <label for="invTotalAmount" class="inv-float-label">Total (&#8377;)</label>
+                </div>
+              </div>
+
+              <div class="col-6 col-sm-6 col-lg-3">
+                <div class="inv-float-group">
+                  <select id="invPaymentMethod" class="form-select inv-float-control">
+                    <option value="UPI / Card">UPI / Card</option>
+                    <option value="Cash">Cash</option>
+                    <option value="Net Banking">Net Banking</option>
+                  </select>
+                  <label for="invPaymentMethod" class="inv-float-label">Method</label>
+                </div>
+              </div>
+
+              <div class="col-6 col-sm-6 col-lg-3">
+                <div class="inv-float-group">
+                  <select id="invStatus" onchange="handleInvoiceStatusChange(this.value)" class="form-select inv-float-control">
+                    <option value="Paid">Paid</option>
+                    <option value="Pending">Pending</option>
+                  </select>
+                  <label for="invStatus" class="inv-float-label">Status</label>
+                </div>
+              </div>
+            </div>
+
+            <div id="invoiceSummaryStrip" class="inv-total-summary">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-center pt-1">
+            <button id="issueInvoiceSubmitBtn" type="submit" class="btn btn-lavender btn-lavender-sm px-5">
+              Issue Invoice &amp; View Receipt
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 5: PRINTABLE CLINIC RECEIPT & TAX INVOICE
+  ========================================================= -->
+  <div
+    id="receiptPreviewModal"
+    class="admin-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    onclick="if (event.target === this) closeReceiptModal();"
+  >
+    <div id="printable-invoice-sheet" class="admin-modal-card p-4 p-sm-5" style="max-width: 620px;">
+      <div class="receipt-watermark" aria-hidden="true">
+        <img
+          src="Wave Dental Studio.png"
+          onerror="this.src='/Wave Dental Studio.png'"
+          alt=""
+          class="receipt-watermark-w"
+        />
+      </div>
+
+      <button
+        type="button"
+        onclick="closeReceiptModal()"
+        aria-label="Close receipt modal"
+        class="btn-close position-absolute top-0 end-0 m-4 no-print"
+        style="z-index: 2;"
+      ></button>
+
+      <div id="receiptModalContent">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 6: DEDICATED EDIT INVOICE POPUP
+  ========================================================= -->
+  <div
+    id="editInvoiceModal"
+    class="admin-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    onclick="if (!window.isUpdatingInvoice && event.target === this) closeEditInvoiceModal();"
+  >
+    <div class="admin-modal-card inv-unified-card p-4 p-sm-5" style="max-width: 860px;">
+      <button
+        type="button"
+        onclick="closeEditInvoiceModal()"
+        aria-label="Close edit invoice modal"
+        class="btn-close position-absolute top-0 end-0 m-4"
+      ></button>
+
+      <div id="editInvoiceLoadingView" class="inv-section-card text-center py-5 d-none">
+        <div class="wave-circular-loader mx-auto mb-3" role="status" aria-label="Updating invoice"></div>
+        <h4 class="fs-5 fw-semibold text-charcoal mb-1">
+          Updating Invoice in Database...
+        </h4>
+        <p class="small text-bodygray mb-0">
+          Saving updated amounts, procedures, and payment status.
+        </p>
+      </div>
+
+      <div id="editInvoiceFormView">
+        <div class="inv-header-strip pe-4 mb-4">
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+            <span
+              class="text-uppercase fw-bold text-lavender"
+              style="font-size: 0.7rem; letter-spacing: 0.14em;"
+            >
+              Wave Dental Care &bull; Modify Ledger Record
+            </span>
+            <span
+              id="editInvBadgeId"
+              class="badge rounded-pill font-monospace px-2.5 py-1"
+              style="background-color: var(--lavender-soft); color: var(--lavender); font-size: 0.72rem;"
+            ></span>
+          </div>
+          <h3 class="fs-4 fw-semibold text-charcoal mb-1">
+            Edit Patient Invoice Details
+          </h3>
+          <p class="small text-bodygray mb-0">
+            Correct amounts, procedures, or payment status and save changes.
+          </p>
+        </div>
+
+        <form id="editInvoiceForm" onsubmit="handleEditInvoiceSubmit(event)" class="d-flex flex-column gap-3">
+          <input id="editInvBillId" type="hidden" />
+          <input id="editInvPatientId" type="hidden" />
+
+          <div class="inv-section-card">
+            <div class="mb-3">
+              <span class="text-uppercase fw-bold text-lavender-deep d-block" style="font-size: 0.72rem; letter-spacing: 0.08em;">
+                1. Patient &amp; Visit Details
+              </span>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-12 col-sm-6">
+                <div class="inv-float-group">
+                  <input
+                    id="editInvPatientName"
+                    type="text"
+                    required
+                    placeholder=" "
+                    class="inv-float-control"
+                  />
+                  <label for="editInvPatientName" class="inv-float-label">Patient Full Name</label>
+                </div>
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <div class="inv-float-group">
+                  <input
+                    id="editInvPatientPhone"
+                    type="tel"
+                    inputmode="numeric"
+                    maxlength="10"
+                    placeholder=" "
+                    oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10)"
+                    class="inv-float-control font-monospace"
+                  />
+                  <label for="editInvPatientPhone" class="inv-float-label">Phone Number (10 Digits)</label>
+                </div>
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <div class="inv-float-group">
+                  <select id="editInvDoctor" class="form-select inv-float-control">
+                    <option value="Dr Ralph">Dr Ralph</option>
+                    <option value="Dr Reema Sadeq">Dr Reema Sadeq</option>
+                    <option value="Dr Diba Chadami">Dr Diba Chadami</option>
+                  </select>
+                  <label for="editInvDoctor" class="inv-float-label">Treating Dentist</label>
+                </div>
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <div class="inv-float-group">
+                  <input
+                    id="editInvDate"
+                    type="date"
+                    required
+                    class="inv-float-control"
+                  />
+                  <label for="editInvDate" class="inv-float-label">Invoice Date</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="inv-section-card">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+              <div>
+                <span class="text-uppercase fw-bold text-lavender-deep d-block" style="font-size: 0.72rem; letter-spacing: 0.08em;">
+                  2. Dental Procedures
+                </span>
+                <span class="small text-bodygray" style="font-size: 0.78rem;">
+                  Modify quantities, fees, or add/remove treatments
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onclick="addEditInvoiceItem()"
+                class="btn-add-procedure flex-shrink-0"
+              >
+                <span style="font-size: 0.95rem; line-height: 1;">+</span> Add Procedure
+              </button>
+            </div>
+
+            <div id="editInvoiceLineItemsList" class="d-flex flex-column gap-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="inv-section-card">
+            <div class="mb-3">
+              <span class="text-uppercase fw-bold text-lavender-deep d-block" style="font-size: 0.72rem; letter-spacing: 0.08em;">
+                3. Amounts &amp; Settlement
+              </span>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-6 col-sm-6 col-lg-3">
+                <div class="inv-float-group">
+                  <input
+                    id="editInvPayingNow"
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder=" "
+                    oninput="handleEditPayingNowInput(this.value)"
+                    class="inv-float-control fw-semibold text-success"
+                  />
+                  <label for="editInvPayingNow" class="inv-float-label">Paid Amount (&#8377;)</label>
+                </div>
+              </div>
+
+              <div class="col-6 col-sm-6 col-lg-3">
+                <div class="inv-float-group">
+                  <input
+                    id="editInvTotalAmount"
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder=" "
+                    oninput="handleEditTotalAmountInput(this.value)"
+                    class="inv-float-control fw-semibold text-charcoal"
+                  />
+                  <label for="editInvTotalAmount" class="inv-float-label">Total (&#8377;)</label>
+                </div>
+              </div>
+
+              <div class="col-6 col-sm-6 col-lg-3">
+                <div class="inv-float-group">
+                  <select id="editInvPaymentMethod" class="form-select inv-float-control">
+                    <option value="UPI / Card">UPI / Card</option>
+                    <option value="Cash">Cash</option>
+                    <option value="Net Banking">Net Banking</option>
+                  </select>
+                  <label for="editInvPaymentMethod" class="inv-float-label">Method</label>
+                </div>
+              </div>
+
+              <div class="col-6 col-sm-6 col-lg-3">
+                <div class="inv-float-group">
+                  <select id="editInvStatus" onchange="handleEditStatusChange()" class="form-select inv-float-control">
+                    <option value="Paid">Paid</option>
+                    <option value="Pending">Pending</option>
+                  </select>
+                  <label for="editInvStatus" class="inv-float-label">Status</label>
+                </div>
+              </div>
+            </div>
+
+            <div id="editInvoiceSummaryStrip" class="inv-total-summary">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end gap-2 pt-1">
+            <button
+              type="button"
+              onclick="closeEditInvoiceModal()"
+              class="btn btn-soft-outline px-4"
+            >
+              Cancel
+            </button>
+            <button id="saveEditedInvoiceBtn" type="submit" class="btn btn-lavender btn-lavender-sm px-5">
+              Save Updated Invoice
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 6B: INVOICE UPDATED SUCCESS POPUP
+  ========================================================= -->
+  <div
+    id="invoiceSavedPopupModal"
+    class="admin-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    onclick="if (event.target === this) closeInvoiceSavedPopupModal();"
+  >
+    <div class="admin-modal-card p-4 p-sm-5 text-center" style="max-width: 420px;">
+      <div
+        class="rounded-circle bg-lavender-soft text-lavender d-flex align-items-center justify-content-center mx-auto mb-3"
+        style="width: 56px; height: 56px; border: 1.5px solid var(--lavender-pale);"
+      >
+        <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h4 id="invoiceSavedPopupTitle" class="fs-4 fw-semibold text-charcoal mb-1">
+        Updated successfully
+      </h4>
+      <p id="invoiceSavedPopupMessage" class="small text-bodygray mb-4">
+        Invoice details have been saved to the database.
+      </p>
+      <button
+        type="button"
+        onclick="closeInvoiceSavedPopupModal()"
+        class="btn btn-lavender btn-lavender-sm px-5"
+      >
+        OK
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 7: BULK / SELECTED RESERVATIONS DELETE CONFIRMATION
+  ========================================================= -->
+  <div
+    id="bulkDeleteConfirmModal"
+    class="admin-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    onclick="if (event.target === this) closeBulkDeleteModal();"
+  >
+    <div class="admin-modal-card p-4 p-sm-5 text-center" style="max-width: 460px;">
+      <div
+        class="icon-badge-lavender mx-auto mb-3"
+        style="background-color: #fdf2f4; border-color: #f6ccd5; color: #b42348;"
+      >
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"
+          />
+        </svg>
+      </div>
+
+      <div id="bulkDeletePromptView">
+        <h3 id="bulkDeleteHeading" class="fs-5 fw-semibold text-charcoal mb-1">
+          Delete Selected Reservations?
+        </h3>
+        <p class="small text-bodygray mb-3">
+          Are you sure you want to permanently remove the following patient bookings?
+        </p>
+
+        <div
+          id="bulkDeleteSummaryList"
+          class="p-3 rounded-3 mb-4 text-start small d-flex flex-column gap-2"
+          style="background-color: var(--lavender-soft); border: 1px solid var(--lavender-pale); max-height: 180px; overflow-y: auto;"
+        >
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="row g-2">
+          <div class="col-6">
+            <button
+              type="button"
+              onclick="closeBulkDeleteModal()"
+              class="btn btn-soft-outline w-100"
+            >
+              No, Keep
+            </button>
+          </div>
+          <div class="col-6">
+            <button
+              id="confirmBulkDeleteBtn"
+              type="button"
+              onclick="confirmBulkDelete()"
+              class="btn btn-logout-soft w-100"
+            >
+              Yes, Delete
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="bulkDeleteProgressView" class="d-none py-3 text-start">
+        <div class="d-flex justify-content-between align-items-center mb-2 small">
+          <span id="bulkDeleteProgressLabel" class="fw-semibold text-charcoal">Deleting reservations...</span>
+          <span id="bulkDeleteProgressPercent" class="font-monospace text-lavender fw-semibold">0%</span>
+        </div>
+        <div class="progress" style="height: 8px; background-color: var(--lavender-soft);">
+          <div
+            id="bulkDeleteProgressBar"
+            class="progress-bar progress-bar-striped progress-bar-animated"
+            role="progressbar"
+            style="width: 0%; background-color: var(--lavender);"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Custom Admin Interactive JavaScript -->
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
